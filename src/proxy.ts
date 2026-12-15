@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { withLocaleHeader } from "@middleware/locale";
+import { withLocaleRequestHeader } from "@lib/i18n/locale-header";
 
 export function proxy(request: NextRequest) {
-  const response = NextResponse.next();
-  return withLocaleHeader(request, response);
+  return NextResponse.next({
+    request: { headers: withLocaleRequestHeader(request) },
+  });
 }
 
 export const config = {

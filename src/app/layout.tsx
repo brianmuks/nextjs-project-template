@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";
 import { Providers } from "./providers";
 import { createMetadata } from "@lib/seo";
+import { DEFAULT_LOCALE } from "@constants/locales";
 import "./globals.css";
 
 export const metadata: Metadata = createMetadata({
@@ -17,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang={DEFAULT_LOCALE}>
       <body>
         <NextTopLoader color="#2563eb" showSpinner={false} />
         <Providers>{children}</Providers>

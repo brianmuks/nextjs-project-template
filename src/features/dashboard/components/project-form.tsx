@@ -1,0 +1,54 @@
+"use client";
+
+import { useActionState } from "react";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+import { AppButton } from "@components/ui/button";
+import { useAppTranslation } from "@hooks/use-app-translation";
+import {
+  createProject,
+  type CreateProjectState,
+} from "../actions/create-project";
+
+const initialState: CreateProjectState = { status: "idle" };
+
+export function ProjectForm() {
+  const { t } = useAppTranslation();
+  const [state, formAction, pending] = useActionState(
+    createProject,
+    initialState,
+  );
+  const errors = state.status === "error" ? state.fieldErrors : {};
+
+  return (
+    <Stack component="form" action={formAction} spacing={2} noValidate>
+      <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+        {t("projectFormTitle")}
+      </Typography>
+      <TextField
+        name="projectName"
+        label={t("projectNameLabel")}
+        error={Boolean(errors.projectName)}
+        helperText={errors.projectName?.[0]}
+        required
+      />
+      <TextField
+        name="ownerEmail"
+        type="email"
+        label={t("ownerEmailLabel")}
+        error={Boolean(errors.ownerEmail)}
+        helperText={errors.ownerEmail?.[0]}
+        required
+      />
+      <AppButton type="submit" disabled={pending} sx={{ alignSelf: "flex-start" }}>
+        {pending ? t("submitting") : t("submit")}
+      </AppButton>
+      {state.status === "success" && (
+        <Typography color="success.main" role="status">
+          {t("projectCreated", { name: state.projectName })}
+        </Typography>
+      )}
+    </Stack>
+  );
+}

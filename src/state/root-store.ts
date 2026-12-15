@@ -15,10 +15,13 @@ class SessionStore {
 
     // Persist only in the browser; the server-side store is per-request and
     // must not register persistence (no storage, and nothing to hydrate).
+    // Persist UI preferences only. Never put user profiles, tokens or other
+    // personal data in localStorage: any script on the page can read it. Keep
+    // auth in httpOnly cookies and load the user from the server instead.
     if (typeof window !== "undefined") {
       void makePersistable(this, {
         name: "SessionStore",
-        properties: ["user", "sidebarOpen"],
+        properties: ["sidebarOpen"],
         storage: window.localStorage,
       });
     }

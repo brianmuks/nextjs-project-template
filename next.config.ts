@@ -8,12 +8,32 @@ const imageHosts = (process.env.NEXT_PUBLIC_IMAGE_HOSTS ?? "")
   .map((host) => host.trim())
   .filter(Boolean);
 
+// Baseline security headers. The CSP below only restricts framing, base URIs,
+// form targets and plugins, so it doesn't break Next's inline scripts or MUI's
+// inline styles. Tighten script-src/style-src with nonces once the app needs it:
+// https://nextjs.org/docs/app/guides/content-security-policy
+const securityHeaders = [
+  {
+    key: "Content-Security-Policy",
+    value:
+      "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+  },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  compiler: {
-    styledComponents: true,
-  },
   images: {
     // Don't follow redirects, so an allowed host can't bounce the optimiser elsewhere.
     maximumRedirects: 0,
@@ -21,6 +41,9 @@ const nextConfig: NextConfig = {
       protocol: "https" as const,
       hostname,
     })),
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 
