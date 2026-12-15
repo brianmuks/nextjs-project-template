@@ -1,43 +1,44 @@
+// Fairworld brand tokens: black and white with a red accent, green for
+// WhatsApp actions. Matches the landing page design.
 export const theme = {
   colors: {
-    primary: "#2563eb",
-    primaryDark: "#1d4ed8",
-    accent: "#10b981",
-    background: "#f7f9fc",
-    surface: "#ffffff",
-    text: "#172033",
-    textMuted: "#64748b",
-    border: "#d8e0ec",
-    danger: "#dc2626",
-    white: "#ffffff",
+    primary: "#121212",
+    primaryDark: "#000000",
+    accent: "#D90000",
+    accentDark: "#B00000",
+    whatsapp: "#1B8A4B",
+    whatsappDark: "#146B3A",
+    background: "#FFFFFF",
+    surface: "#FFFFFF",
+    surfaceMuted: "#F6F5F3",
+    imagePlaceholder: "#ECEAE6",
+    text: "#121212",
+    textMuted: "#5C5C5C",
+    textSubtle: "#4A4A4A",
+    border: "#E6E4E0",
+    inputBorder: "#D6D3CE",
+    danger: "#D90000",
+    white: "#FFFFFF",
   },
-  spacing: {
-    xs: 4,
-    sm: 8,
-    md: 16,
-    lg: 24,
-    xl: 32,
-    xxl: 48,
+  layout: {
+    maxWidth: 1240,
+    gutter: "clamp(16px, 4vw, 40px)",
   },
   borderRadius: {
-    sm: "4px",
-    md: "8px",
-    lg: "16px",
-    circle: "999px",
+    sm: "8px",
+    md: "14px",
+    lg: "20px",
+    pill: "999px",
   },
   shadows: {
-    sm: "0 1px 3px rgba(15, 23, 42, 0.08)",
-    md: "0 10px 25px rgba(15, 23, 42, 0.08)",
+    sm: "0 1px 3px rgba(0, 0, 0, 0.08)",
+    md: "0 20px 48px rgba(0, 0, 0, 0.28)",
   },
   typography: {
-    fontFamily:
-      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  },
-  breakpoints: {
-    mobile: "320px",
-    tablet: "768px",
-    laptop: "1024px",
-    desktop: "1280px",
+    // CSS variables are set by next/font in src/app/layout.tsx.
+    body: 'var(--font-body), Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
+    heading:
+      'var(--font-heading), "Plus Jakarta Sans", var(--font-body), Inter, system-ui, sans-serif',
   },
 } as const;
 

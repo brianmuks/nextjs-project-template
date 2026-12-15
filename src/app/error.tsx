@@ -5,7 +5,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { AppButton } from "@components/ui/button";
 import { useAppTranslation } from "@hooks/use-app-translation";
-import { AppShell } from "@layouts/app-shell";
+import { Container } from "@components/ui/container";
 
 export default function RouteError({
   error,
@@ -22,7 +22,7 @@ export default function RouteError({
   }, [error]);
 
   return (
-    <AppShell>
+    <Container sx={{ py: 10 }}>
       <Stack spacing={2} sx={{ alignItems: "flex-start" }}>
         <Typography component="h1" variant="h4" sx={{ fontWeight: 800 }}>
           {t("errorTitle")}
@@ -30,6 +30,6 @@ export default function RouteError({
         <Typography color="text.secondary">{t("errorDescription")}</Typography>
         <AppButton onClick={reset}>{t("tryAgain")}</AppButton>
       </Stack>
-    </AppShell>
+    </Container>
   );
 }

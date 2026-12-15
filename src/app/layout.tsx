@@ -1,16 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Providers } from "./providers";
-import { createMetadata } from "@lib/seo";
 import { DEFAULT_LOCALE } from "@constants/locales";
+import { AppShell } from "@layouts/app-shell";
+import { getServerT } from "@lib/i18n/server-t";
+import { createMetadata } from "@lib/seo";
+import { theme } from "@styles/theme";
 import "./globals.css";
 
-export const metadata: Metadata = createMetadata({
-  title: "Next.js Project Template",
-  description:
-    "A reusable Next.js starter with TypeScript, MUI, styled-components, MobX, Zod, i18n, and native fetch.",
-  path: "",
+const bodyFont = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
 });
+
+const headingFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const t = getServerT();
+
+export const metadata: Metadata = {
+  ...createMetadata({
+    title: t("seo.homeTitle"),
+    description: t("seo.homeDescription"),
+    path: "",
+  }),
+  title: { default: t("seo.homeTitle"), template: `%s | ${t("appName")}` },
+};
+
+export const viewport: Viewport = {
+  themeColor: theme.colors.primary,
+};
 
 export default function RootLayout({
   children,
@@ -18,10 +43,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={DEFAULT_LOCALE}>
+    <html
+      lang={DEFAULT_LOCALE}
+      className={`${bodyFont.variable} ${headingFont.variable}`}
+    >
       <body>
-        <NextTopLoader color="#2563eb" showSpinner={false} />
-        <Providers>{children}</Providers>
+        <NextTopLoader color={theme.colors.accent} showSpinner={false} />
+        <Providers>
+          <AppShell>{children}</AppShell>
+        </Providers>
       </body>
     </html>
   );
