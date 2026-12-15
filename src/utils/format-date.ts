@@ -1,6 +1,12 @@
-export function formatDate(value: string | Date) {
-  return new Intl.DateTimeFormat("en", {
+import { DEFAULT_LOCALE } from "@constants/locales";
+
+export function formatDate(
+  value: string | Date,
+  locale: string = DEFAULT_LOCALE,
+  options: Intl.DateTimeFormatOptions = {
     dateStyle: "medium",
     timeStyle: "short",
-  }).format(new Date(value));
+  },
+) {
+  return new Intl.DateTimeFormat(locale, options).format(new Date(value));
 }
