@@ -60,6 +60,28 @@ describe("apiClient", () => {
     });
   });
 
+  it("skips schema validation for 204 responses", async () => {
+    mockFetch(new Response(null, { status: 204 }));
+
+    await expect(
+      apiClient("/api/thing", {
+        method: "DELETE",
+        schema: z.object({ ok: z.boolean() }),
+      }),
+    ).resolves.toEqual({ data: null, status: 204 });
+  });
+
+  it("sends typed arrays as raw bytes", async () => {
+    const fetchSpy = mockFetch(json({ ok: true }));
+    const bytes = new Uint8Array([1, 2]);
+
+    await apiClient("/api/upload", { method: "POST", body: bytes });
+
+    const init = fetchSpy.mock.calls[0][1];
+    expect(init?.body).toBe(bytes);
+    expect((init?.headers as Headers).has("content-type")).toBe(false);
+  });
+
   it("throws ApiClientError with the status on failure", async () => {
     mockFetch(json({ message: "nope" }, 500));
 

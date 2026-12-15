@@ -24,4 +24,15 @@ if (!parsed.success) {
   );
 }
 
+// Production must set a real public URL: it's used for canonical links,
+// robots.txt and the sitemap.
+if (
+  process.env.NODE_ENV === "production" &&
+  !process.env.NEXT_PUBLIC_APP_URL
+) {
+  throw new Error(
+    "NEXT_PUBLIC_APP_URL must be set for production builds (e.g. https://app.example.com).",
+  );
+}
+
 export const publicEnv = parsed.data;

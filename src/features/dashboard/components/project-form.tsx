@@ -20,6 +20,7 @@ export function ProjectForm() {
     initialState,
   );
   const errors = state.status === "error" ? state.fieldErrors : {};
+  const values = state.status === "error" ? state.values : undefined;
 
   return (
     <Stack component="form" action={formAction} spacing={2} noValidate>
@@ -27,14 +28,19 @@ export function ProjectForm() {
         {t("projectFormTitle")}
       </Typography>
       <TextField
+        // key remounts the input so the echoed value is shown after a reset.
+        key={`projectName-${values?.projectName ?? ""}`}
         name="projectName"
+        defaultValue={values?.projectName}
         label={t("projectNameLabel")}
         error={Boolean(errors.projectName)}
         helperText={errors.projectName?.[0]}
         required
       />
       <TextField
+        key={`ownerEmail-${values?.ownerEmail ?? ""}`}
         name="ownerEmail"
+        defaultValue={values?.ownerEmail}
         type="email"
         label={t("ownerEmailLabel")}
         error={Boolean(errors.ownerEmail)}

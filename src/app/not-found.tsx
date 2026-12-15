@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { appLinks } from "@config/app-links";
+import { useAppTranslation } from "@hooks/use-app-translation";
 import { AppShell } from "@layouts/app-shell";
-import i18n from "@lib/i18n";
 
+// Client component because translations come from react-i18next, which
+// can't be imported in server components.
 export default function NotFound() {
-  const t = i18n.t.bind(i18n);
+  const { t } = useAppTranslation();
 
   return (
     <AppShell>

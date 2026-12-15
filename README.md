@@ -9,7 +9,7 @@ This starter follows a modular folder structure inspired by the Panuka Hub codeb
 ```bash
 nvm use                    # Node 24 (.nvmrc)
 yarn install
-cp .env.example .env.local # set NEXT_PUBLIC_IMAGE_HOSTS for remote images
+cp .env.example .env.local # production builds require NEXT_PUBLIC_APP_URL
 yarn dev
 ```
 

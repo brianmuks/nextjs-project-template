@@ -3,6 +3,7 @@ import { appConfig } from "@config/app-config";
 import type { ApiResult } from "@/types/common";
 
 const DEFAULT_TIMEOUT_MS = 15_000;
+const NO_CONTENT_STATUSES = new Set([204, 205]);
 
 export type ApiClientOptions<TSchema extends z.ZodType = z.ZodType> = Omit<
   RequestInit,
@@ -10,7 +11,7 @@ export type ApiClientOptions<TSchema extends z.ZodType = z.ZodType> = Omit<
 > & {
   /** Plain objects are sent as JSON; FormData, Blob, URLSearchParams and strings are sent as-is. */
   body?: unknown;
-  /** Validates the response payload. Prefer passing one for every external API. */
+  /** Validates the response payload. Prefer passing one for every external API. Skipped for 204/205 (data is null). */
   schema?: TSchema;
   /** Aborts the request after this many milliseconds. Defaults to 15s. */
   timeoutMs?: number;
@@ -33,12 +34,14 @@ function isRawBody(body: unknown): body is BodyInit {
     body instanceof FormData ||
     body instanceof Blob ||
     body instanceof URLSearchParams ||
-    body instanceof ArrayBuffer
+    body instanceof ArrayBuffer ||
+    ArrayBuffer.isView(body) ||
+    body instanceof ReadableStream
   );
 }
 
 async function parseResponse(response: Response) {
-  if (response.status === 204 || response.status === 205) {
+  if (NO_CONTENT_STATUSES.has(response.status)) {
     return null;
   }
 
@@ -103,7 +106,8 @@ export async function apiClient<T, TSchema extends z.ZodType = z.ZodType<T>>(
     );
   }
 
-  if (schema) {
+  // 204/205 have no body by definition, so there's nothing to validate.
+  if (schema && payload !== null) {
     const result = schema.safeParse(payload);
     if (!result.success) {
       throw new ApiClientError(

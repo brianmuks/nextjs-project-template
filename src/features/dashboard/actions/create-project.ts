@@ -8,6 +8,8 @@ export type CreateProjectState =
   | {
       status: "error";
       fieldErrors: Partial<Record<"projectName" | "ownerEmail", string[]>>;
+      // Echoed back because React resets the form after every action.
+      values: { projectName: string; ownerEmail: string };
     }
   | { status: "success"; projectName: string };
 
@@ -17,15 +19,17 @@ export async function createProject(
   _previous: CreateProjectState,
   formData: FormData,
 ): Promise<CreateProjectState> {
-  const parsed = dashboardFormSchema.safeParse({
-    projectName: formData.get("projectName"),
-    ownerEmail: formData.get("ownerEmail"),
-  });
+  const values = {
+    projectName: String(formData.get("projectName") ?? ""),
+    ownerEmail: String(formData.get("ownerEmail") ?? ""),
+  };
+  const parsed = dashboardFormSchema.safeParse(values);
 
   if (!parsed.success) {
     return {
       status: "error",
       fieldErrors: z.flattenError(parsed.error).fieldErrors,
+      values,
     };
   }
 

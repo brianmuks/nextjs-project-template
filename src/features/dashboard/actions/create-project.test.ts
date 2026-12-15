@@ -18,6 +18,7 @@ describe("createProject", () => {
     if (result.status === "error") {
       expect(result.fieldErrors.projectName).toBeDefined();
       expect(result.fieldErrors.ownerEmail).toBeDefined();
+      expect(result.values).toEqual({ projectName: "", ownerEmail: "nope" });
     }
   });
 
