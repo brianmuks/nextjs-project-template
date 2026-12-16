@@ -11,8 +11,9 @@ export function WhatsAppFab() {
   const { t } = useAppTranslation();
   const pathname = usePathname();
 
-  // Property pages have their own WhatsApp bar on phones.
-  const onPropertyPage = /^\/properties\/[^/]+$/.test(pathname);
+  // On phones, property pages have their own WhatsApp bar and every card in
+  // the property list has a WhatsApp button, which the floating one would cover.
+  const hideOnPhones = pathname === "/properties" || pathname.startsWith("/properties/");
 
   return (
     <Fab
@@ -29,7 +30,7 @@ export function WhatsAppFab() {
         width: { xs: 54, sm: 60 },
         height: { xs: 54, sm: 60 },
         zIndex: "speedDial",
-        display: onPropertyPage ? { xs: "none", md: "inline-flex" } : "inline-flex",
+        display: hideOnPhones ? { xs: "none", md: "inline-flex" } : "inline-flex",
       }}
     >
       <WhatsAppIcon sx={{ fontSize: 32 }} />
