@@ -52,7 +52,7 @@ export function SiteHeader() {
             borderRadius: theme.borderRadius.lg,
             py: 1,
             pr: 1,
-            pl: 2.5,
+            pl: { xs: 1.5, sm: 2.5 },
             display: "flex",
             alignItems: "center",
             gap: "8px 24px",
@@ -113,7 +113,12 @@ export function SiteHeader() {
               href={whatsAppHref(t("whatsapp.generalMessage"))}
               external
               endIcon={<NorthEastIcon sx={{ fontSize: "16px !important" }} />}
-              sx={{ whiteSpace: "nowrap", "& .MuiButton-endIcon": { display: { xs: "none", sm: "inherit" } } }}
+              sx={{
+                whiteSpace: "nowrap",
+                "& .MuiButton-endIcon": { display: { xs: "none", sm: "inherit" } },
+                // Very small phones: the floating WhatsApp button covers this.
+                "@media (max-width: 359.95px)": { display: "none" },
+              }}
             >
               {t("nav.enquire")}
             </ButtonLink>

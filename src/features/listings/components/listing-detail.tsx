@@ -209,6 +209,42 @@ export function ListingDetail({ listing, similar }: ListingDetailProps) {
         </Box>
       </Container>
 
+      {/* Phones and tablets: keep the price and the two ways to get in touch in reach. */}
+      <Box
+        sx={{
+          display: { xs: "flex", md: "none" },
+          position: "sticky",
+          bottom: 0,
+          zIndex: "appBar",
+          mt: 4,
+          px: theme.layout.gutter,
+          py: 1.25,
+          gap: 1,
+          alignItems: "center",
+          bgcolor: "rgba(255,255,255,0.95)",
+          backdropFilter: "blur(12px)",
+          borderTop: 1,
+          borderColor: "divider",
+          pb: "calc(10px + env(safe-area-inset-bottom))",
+        }}
+      >
+        <Box sx={{ flex: 1, minWidth: 0, whiteSpace: "nowrap", "& span": { fontSize: 12, ml: 0.25 } }}>
+          <ListingPrice listing={listing} size={17} />
+        </Box>
+        <ButtonLink href="#inquire" variant="outlined" sx={{ px: 2 }}>
+          {t("listing.enquire")}
+        </ButtonLink>
+        <ButtonLink
+          href={whatsAppHref(t("whatsapp.listingMessage", { title: listing.title, url }))}
+          external
+          color="whatsapp"
+          startIcon={<WhatsAppIcon />}
+          sx={{ px: 2 }}
+        >
+          {t("whatsapp.label")}
+        </ButtonLink>
+      </Box>
+
       {similar.length > 0 && (
         <Container component="section" sx={{ py: "clamp(48px, 6vw, 80px)" }}>
           <Typography variant="h2" sx={{ fontSize: "clamp(24px, 2.6vw, 32px)", mb: 3 }}>

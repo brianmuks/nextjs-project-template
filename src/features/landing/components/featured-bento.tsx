@@ -29,13 +29,12 @@ function LeadCard({ listing }: { listing: Listing }) {
     <Box
       component="article"
       sx={{
-        flex: "2 1 560px",
         minWidth: 0,
         position: "relative",
         borderRadius: theme.borderRadius.lg,
         overflow: "hidden",
         color: "common.white",
-        minHeight: { xs: 460, md: 560 },
+        minHeight: { xs: 400, sm: 460, md: 560 },
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
@@ -106,14 +105,29 @@ export function FeaturedBento({ listings }: { listings: Listing[] }) {
   if (!lead) return null;
 
   return (
-    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2.5 }}>
+    // Phone: one column. Tablet: lead on top, the other two side by side.
+    // Desktop: lead on the left, the other two stacked on the right.
+    <Box
+      sx={{
+        display: "grid",
+        gap: { xs: 2, sm: 2.5 },
+        gridTemplateColumns: { xs: "1fr", md: "minmax(0, 2fr) minmax(0, 1fr)" },
+      }}
+    >
       <LeadCard listing={lead} />
       {rest.length > 0 && (
-        <Stack spacing={2.5} sx={{ flex: "1 1 340px", minWidth: 0 }}>
+        <Box
+          sx={{
+            display: "grid",
+            gap: { xs: 2, sm: 2.5 },
+            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "1fr" },
+            minWidth: 0,
+          }}
+        >
           {rest.slice(0, 2).map((listing) => (
             <ListingCard key={listing.id} listing={listing} />
           ))}
-        </Stack>
+        </Box>
       )}
     </Box>
   );

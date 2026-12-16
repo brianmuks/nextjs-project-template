@@ -17,11 +17,14 @@ export function HowItWorks() {
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-          gap: 2.5,
+          gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" },
+          gap: { xs: 2, sm: 2.5 },
         }}
       >
-        <Stack spacing={2} sx={{ justifyContent: "space-between", py: 1, pr: 1 }}>
+        <Stack
+          spacing={2}
+          sx={{ justifyContent: "space-between", py: 1, pr: 1, gridColumn: { sm: "1 / -1", lg: "auto" } }}
+        >
           <Typography variant="h2" sx={{ fontSize: "clamp(30px, 3.4vw, 44px)", lineHeight: 1.02 }}>
             {t("how.title")}
           </Typography>
@@ -34,7 +37,7 @@ export function HowItWorks() {
               key={step}
               spacing={1.75}
               sx={{
-                p: 3.5,
+                p: { xs: 3, md: 3.5 },
                 borderRadius: theme.borderRadius.md,
                 bgcolor: dark ? "primary.main" : "background.paper",
                 color: dark ? "common.white" : "text.primary",

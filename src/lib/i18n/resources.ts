@@ -100,6 +100,7 @@ export const resources = {
         features: "Features",
         details: "Details",
         similar: "Similar properties",
+        enquire: "Enquire",
         interested: "Interested in this property?",
         interestedDescription:
           "Leave your WhatsApp number and an agent will get back to you, or message us now.",
