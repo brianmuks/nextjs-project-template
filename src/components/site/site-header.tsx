@@ -2,118 +2,118 @@
 
 import { useState } from "react";
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
 import MenuIcon from "@mui/icons-material/Menu";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import NorthEastIcon from "@mui/icons-material/NorthEast";
 import { ButtonLink } from "@components/ui/button-link";
-import { Container } from "@components/ui/container";
 import { appLinks } from "@config/app-links";
 import { useAppTranslation } from "@hooks/use-app-translation";
 import { whatsAppHref } from "@lib/whatsapp-link";
 import { theme } from "@styles/theme";
+import { Logo } from "./logo";
+
+// Active state uses the path only: reading the query string here would make
+// every page render client-side.
+type NavItem = { label: string; href: string; match?: (path: string) => boolean };
 
 export function SiteHeader() {
   const { t } = useAppTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { label: t("nav.buy"), href: `${appLinks.properties}?purpose=sale` },
     { label: t("nav.rent"), href: `${appLinks.properties}?purpose=rent` },
-    {
-      label: t("nav.commercial"),
-      href: `${appLinks.properties}?category=commercial`,
-    },
+    { label: t("nav.commercial"), href: `${appLinks.properties}?category=commercial` },
     { label: t("nav.land"), href: `${appLinks.properties}?category=land` },
-    { label: t("nav.stories"), href: appLinks.stories },
-    { label: t("nav.contact"), href: appLinks.contact },
+    { label: t("nav.stories"), href: appLinks.stories, match: (path) => path.startsWith(appLinks.stories) },
   ];
 
   return (
     <>
       <Box
         component="header"
-        sx={{
-          bgcolor: "rgba(250, 248, 245, 0.82)",
-          backdropFilter: "saturate(180%) blur(14px)",
-          borderBottom: 1,
-          borderColor: "divider",
-          position: "sticky",
-          top: 0,
-          zIndex: "appBar",
-        }}
+        sx={{ position: "sticky", top: 0, zIndex: "appBar", pt: 1.75, px: theme.layout.gutter }}
       >
-        <Container
-          sx={{ py: 1.75, display: "flex", alignItems: "center", gap: "12px 32px" }}
+        <Box
+          sx={{
+            maxWidth: theme.layout.maxWidth,
+            mx: "auto",
+            bgcolor: "rgba(255,255,255,0.92)",
+            backdropFilter: "blur(12px)",
+            border: 1,
+            borderColor: "divider",
+            borderRadius: theme.borderRadius.lg,
+            py: 1,
+            pr: 1,
+            pl: 2.5,
+            display: "flex",
+            alignItems: "center",
+            gap: "8px 24px",
+            boxShadow: theme.shadows.sm,
+          }}
         >
-          <Link
-            component={NextLink}
-            href={appLinks.home}
-            aria-label={t("nav.home")}
-            underline="none"
-            color="text.primary"
-            sx={{ flex: "0 0 auto" }}
-          >
-            {/* Text wordmark until the logo file is supplied. */}
-            <Typography
-              component="span"
-              sx={{
-                fontFamily: theme.typography.heading,
-                fontWeight: 800,
-                fontSize: 22,
-                letterSpacing: "0.04em",
-              }}
-            >
-              FAIRWORLD
-            </Typography>
+          <Link component={NextLink} href={appLinks.home} aria-label={t("nav.home")} underline="none" sx={{ flex: "0 0 auto" }}>
+            <Logo />
           </Link>
 
           <Box
             component="nav"
             aria-label={t("nav.main")}
-            sx={{ display: { xs: "none", md: "flex" }, gap: 0.5, flex: 1, minWidth: 0 }}
+            sx={{
+              display: { xs: "none", md: "flex" },
+              gap: 0.25,
+              flex: 1,
+              justifyContent: "center",
+              minWidth: 0,
+            }}
           >
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                component={NextLink}
-                href={item.href}
-                underline="none"
-                color="text.primary"
-                sx={{
-                  px: 1.5,
-                  py: 1.25,
-                  fontWeight: 500,
-                  fontSize: 15,
-                  whiteSpace: "nowrap",
-                  borderRadius: 999,
-                  "&:hover": { bgcolor: theme.colors.surfaceMuted },
-                }}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const active = item.match?.(pathname) ?? false;
+              return (
+                <Link
+                  key={item.href}
+                  component={NextLink}
+                  href={item.href}
+                  underline="none"
+                  aria-current={active ? "page" : undefined}
+                  sx={{
+                    px: 1.75,
+                    py: 1.25,
+                    fontWeight: active ? 600 : 500,
+                    fontSize: 15,
+                    whiteSpace: "nowrap",
+                    borderRadius: 999,
+                    color: active ? "text.primary" : theme.colors.textSubtle,
+                    bgcolor: active ? theme.colors.chip : "transparent",
+                    "&:hover": { bgcolor: theme.colors.chip },
+                  }}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </Box>
 
-          <Stack direction="row" spacing={1.25} sx={{ ml: "auto", alignItems: "center" }}>
+          <Stack direction="row" spacing={0.75} sx={{ ml: "auto", alignItems: "center" }}>
             <ButtonLink
               href={appLinks.contact}
               variant="text"
-              color="primary"
-              sx={{ display: { xs: "none", sm: "inline-flex" } }}
+              sx={{ display: { xs: "none", sm: "inline-flex" }, color: "text.primary" }}
             >
               {t("nav.listProperty")}
             </ButtonLink>
             <ButtonLink
               href={whatsAppHref(t("whatsapp.generalMessage"))}
               external
-              color="primary"
-              startIcon={<WhatsAppIcon />}
+              endIcon={<NorthEastIcon sx={{ fontSize: "16px !important" }} />}
+              sx={{ whiteSpace: "nowrap", "& .MuiButton-endIcon": { display: { xs: "none", sm: "inherit" } } }}
             >
               {t("nav.enquire")}
             </ButtonLink>
@@ -125,21 +125,23 @@ export function SiteHeader() {
               <MenuIcon />
             </IconButton>
           </Stack>
-        </Container>
+        </Box>
       </Box>
 
-      <Drawer anchor="right" open={menuOpen} onClose={() => setMenuOpen(false)}>
-        <Box sx={{ width: 280, p: 2 }} role="presentation">
+      <Drawer
+        anchor="right"
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        slotProps={{ paper: { sx: { bgcolor: "background.default" } } }}
+      >
+        <Box sx={{ width: 280, p: 2 }}>
           <Stack direction="row" sx={{ justifyContent: "flex-end" }}>
-            <IconButton
-              aria-label={t("nav.closeMenu")}
-              onClick={() => setMenuOpen(false)}
-            >
+            <IconButton aria-label={t("nav.closeMenu")} onClick={() => setMenuOpen(false)}>
               <CloseIcon />
             </IconButton>
           </Stack>
           <Stack component="nav" aria-label={t("nav.main")} spacing={0.5}>
-            {navItems.map((item) => (
+            {[...navItems, { label: t("nav.contact"), href: appLinks.contact }].map((item) => (
               <Link
                 key={item.href}
                 component={NextLink}
@@ -147,7 +149,7 @@ export function SiteHeader() {
                 onClick={() => setMenuOpen(false)}
                 underline="none"
                 color="text.primary"
-                sx={{ py: 1.5, px: 1, fontWeight: 600, fontSize: 17 }}
+                sx={{ py: 1.5, px: 1, fontWeight: 600, fontSize: 18 }}
               >
                 {item.label}
               </Link>

@@ -6,7 +6,7 @@ import { getStories } from "@features/stories/server/get-stories";
 export default async function HomePage() {
   const [featuredListings, stories] = await Promise.all([
     getFeaturedListings(3),
-    getStories(3),
+    getStories(4),
   ]);
 
   return <LandingPage featuredListings={featuredListings} stories={stories} />;

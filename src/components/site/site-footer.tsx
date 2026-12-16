@@ -9,7 +9,7 @@ import { Container } from "@components/ui/container";
 import { appConfig } from "@config/app-config";
 import { appLinks } from "@config/app-links";
 import { useAppTranslation } from "@hooks/use-app-translation";
-import { theme } from "@styles/theme";
+import { Logo } from "./logo";
 
 export function SiteFooter() {
   const { t } = useAppTranslation();
@@ -18,8 +18,8 @@ export function SiteFooter() {
     {
       title: t("footer.properties"),
       links: [
-        { label: t("footer.housesForSale"), href: `${appLinks.properties}?purpose=sale&category=house` },
-        { label: t("footer.toLet"), href: `${appLinks.properties}?purpose=rent` },
+        { label: t("footer.housesForSale"), href: `${appLinks.properties}?category=house` },
+        { label: t("footer.toLet"), href: `${appLinks.properties}?category=apartment` },
         { label: t("footer.commercial"), href: `${appLinks.properties}?category=commercial` },
         { label: t("footer.land"), href: `${appLinks.properties}?category=land` },
       ],
@@ -34,10 +34,10 @@ export function SiteFooter() {
   ];
 
   return (
-    <Box component="footer" sx={{ borderTop: 1, borderColor: "divider", fontSize: 14 }}>
+    <Box component="footer" sx={{ fontSize: 14 }}>
       <Container
         sx={{
-          pt: 6,
+          pt: 2,
           pb: 4,
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
@@ -45,19 +45,9 @@ export function SiteFooter() {
         }}
       >
         <Stack spacing={1.25}>
-          <Typography
-            component="p"
-            sx={{
-              fontFamily: theme.typography.heading,
-              fontWeight: 800,
-              fontSize: 20,
-              letterSpacing: "0.04em",
-            }}
-          >
-            FAIRWORLD
-          </Typography>
-          <Typography variant="body2" sx={{ color: theme.colors.textSubtle }}>
-            {t("footer.tagline")} {appConfig.contact.offices}.
+          <Logo />
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+            {t("footer.tagline")}
           </Typography>
         </Stack>
         {columns.map((column) => (
@@ -72,14 +62,14 @@ export function SiteFooter() {
                 href={link.href}
                 variant="body2"
                 underline="hover"
-                sx={{ color: theme.colors.textSubtle }}
+                sx={{ color: "text.secondary" }}
               >
                 {link.label}
               </Link>
             ))}
           </Stack>
         ))}
-        <Stack spacing={1} sx={{ color: theme.colors.textSubtle }}>
+        <Stack spacing={1} sx={{ color: "text.secondary" }}>
           <Typography component="p" variant="body2" sx={{ fontWeight: 700, color: "text.primary" }}>
             {t("footer.contact")}
           </Typography>

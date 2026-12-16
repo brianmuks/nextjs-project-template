@@ -12,7 +12,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const listing = await getListingBySlug((await params).slug);
 
   if (!listing) {
-    return ogCard({ eyebrow: t("appName"), title: t("hero.title") });
+    return ogCard({ eyebrow: t("appName"), title: `${t("hero.title")}${t("hero.titleAccent")}` });
   }
 
   const price = formatPrice(listing) ?? t("listing.priceOnRequest");

@@ -1,30 +1,37 @@
 "use client";
 
+import NextLink from "next/link";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import NextLink from "next/link";
 import { ButtonLink } from "@components/ui/button-link";
 import { Container } from "@components/ui/container";
-import { SectionHeading } from "@components/ui/section-heading";
 import { appConfig } from "@config/app-config";
 import { appLinks } from "@config/app-links";
 import { InquiryForm } from "@features/inquiries/components/inquiry-form";
 import { NewsletterForm } from "@features/inquiries/components/newsletter-form";
-import { ListingGrid } from "@features/listings/components/listing-grid";
 import type { Listing } from "@features/listings/types";
 import { StoryGrid } from "@features/stories/components/story-grid";
 import type { Story } from "@features/stories/types";
 import { useAppTranslation } from "@hooks/use-app-translation";
 import { whatsAppHref } from "@lib/whatsapp-link";
 import { theme } from "@styles/theme";
-import { Categories } from "./categories";
+import { FeaturedBento } from "./featured-bento";
 import { Hero } from "./hero";
+import { HowItWorks } from "./how-it-works";
+import { QuickLinks } from "./quick-links";
 
-function SeeAllLink({ href, children }: { href: string; children: React.ReactNode }) {
+const sectionTitleSx = {
+  m: 0,
+  fontSize: "clamp(34px, 4.4vw, 60px)",
+  lineHeight: 1,
+  maxWidth: 720,
+} as const;
+
+export function OutlinePillLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       component={NextLink}
@@ -34,20 +41,33 @@ function SeeAllLink({ href, children }: { href: string; children: React.ReactNod
       sx={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 0.75,
-        minHeight: 44,
-        px: 2.25,
+        gap: 1,
+        minHeight: 48,
+        px: 2.5,
         fontWeight: 600,
-        border: 1,
-        borderColor: "divider",
+        border: "1.5px solid",
+        borderColor: "text.primary",
         borderRadius: 999,
-        bgcolor: "background.paper",
-        "&:hover": { borderColor: "text.primary" },
+        transition: "background-color 150ms, color 150ms",
+        "&:hover": { bgcolor: "primary.main", color: "common.white" },
       }}
     >
       {children}
-      <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden />
     </Link>
+  );
+}
+
+function SectionHeader({ title, action }: { title: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <Stack
+      direction="row"
+      sx={{ flexWrap: "wrap", gap: 2, alignItems: "flex-end", justifyContent: "space-between", mb: 3.5 }}
+    >
+      <Typography variant="h2" sx={sectionTitleSx}>
+        {title}
+      </Typography>
+      {action}
+    </Stack>
   );
 }
 
@@ -55,49 +75,51 @@ export function InquirySection({ id = "contact" }: { id?: string }) {
   const { t } = useAppTranslation();
 
   return (
-    <Container component="section" id={id} sx={{ pt: "clamp(64px, 8vw, 112px)" }}>
+    <Box
+      component="section"
+      id={id}
+      sx={{ maxWidth: theme.layout.wideMaxWidth, mx: "auto", px: theme.layout.gutter, pt: "clamp(56px, 7vw, 96px)" }}
+    >
       <Box
         sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 4,
           bgcolor: "primary.main",
           color: "common.white",
-          borderRadius: theme.borderRadius.lg,
-          p: "clamp(24px, 4vw, 56px)",
+          borderRadius: theme.borderRadius.xl,
+          p: "clamp(24px, 5vw, 64px)",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 5,
         }}
       >
-        <Stack spacing={2} sx={{ flex: "1 1 340px", minWidth: 0 }}>
-          <Typography variant="overline" component="p" sx={{ color: "rgba(255,255,255,0.7)" }}>
-            {t("inquiry.eyebrow")}
-          </Typography>
-          <Typography variant="h2" sx={{ fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+        <Stack spacing={2.5} sx={{ flex: "1 1 360px", minWidth: 0 }}>
+          <Typography variant="h2" sx={sectionTitleSx}>
             {t("inquiry.title")}
           </Typography>
-          <Typography sx={{ color: "rgba(255,255,255,0.75)" }}>{t("inquiry.description")}</Typography>
+          <Typography sx={{ color: theme.colors.textOnDark, maxWidth: 460 }}>{t("inquiry.description")}</Typography>
           <ButtonLink
             href={whatsAppHref(t("whatsapp.generalMessage"))}
             external
-            color="whatsapp"
             size="large"
             startIcon={<WhatsAppIcon />}
-            sx={{ alignSelf: "flex-start", fontWeight: 700 }}
+            sx={{
+              alignSelf: "flex-start",
+              bgcolor: theme.colors.whatsappBright,
+              "&:hover": { bgcolor: theme.colors.whatsapp },
+            }}
           >
             {t("whatsapp.chat")}
           </ButtonLink>
-          <Stack spacing={0.75} sx={{ pt: 1, fontSize: 15 }}>
+          <Stack spacing={0.75} sx={{ fontSize: 15, color: theme.colors.textOnDark, mt: "auto !important", pt: 2 }}>
             <span>{appConfig.contact.phone}</span>
             <span>{appConfig.contact.email}</span>
-            <Box component="span" sx={{ color: "rgba(255,255,255,0.7)" }}>
-              {appConfig.contact.address}
-            </Box>
+            <span>{appConfig.contact.address}</span>
           </Stack>
         </Stack>
-        <Box sx={{ flex: "1 1 420px", minWidth: 0 }}>
+        <Box sx={{ flex: "1 1 440px", minWidth: 0 }}>
           <InquiryForm />
         </Box>
       </Box>
-    </Container>
+    </Box>
   );
 }
 
@@ -105,25 +127,29 @@ export function NewsletterSection() {
   const { t } = useAppTranslation();
 
   return (
-    <Container component="section" sx={{ py: "clamp(48px, 6vw, 80px)" }}>
+    <Container component="section" sx={{ py: "clamp(56px, 7vw, 96px)" }}>
       <Box
         sx={{
-          bgcolor: theme.colors.surfaceMuted,
-          borderRadius: theme.borderRadius.lg,
-          p: "clamp(24px, 4vw, 48px)",
           display: "flex",
           flexWrap: "wrap",
-          gap: 3,
+          gap: "24px 48px",
           alignItems: "center",
           justifyContent: "space-between",
+          borderTop: `1px solid ${theme.colors.rule}`,
+          borderBottom: `1px solid ${theme.colors.rule}`,
+          py: 5,
         }}
       >
-        <Stack spacing={1} sx={{ flex: "1 1 360px" }}>
-          <Typography variant="h2" sx={{ fontSize: "clamp(24px, 2.6vw, 32px)" }}>
-            {t("newsletter.title")}
-          </Typography>
-          <Typography color="text.secondary">{t("newsletter.description")}</Typography>
-        </Stack>
+        <Typography
+          variant="h2"
+          sx={{ flex: "1 1 380px", minWidth: 0, fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.05 }}
+        >
+          {t("newsletter.title")}
+          <Box component="span" sx={{ color: "secondary.main" }}>
+            {t("newsletter.titleAccent")}
+          </Box>
+          .
+        </Typography>
         <NewsletterForm />
       </Box>
     </Container>
@@ -140,21 +166,25 @@ export function LandingPage({ featuredListings, stories }: LandingPageProps) {
 
   return (
     <>
-      <Hero />
-      <Container component="section" sx={{ pt: "clamp(64px, 8vw, 112px)" }}>
-        <SectionHeading
-          eyebrow={t("featured.eyebrow")}
+      <Hero featured={featuredListings[0]} />
+      <QuickLinks />
+      <Container component="section" sx={{ pt: "clamp(56px, 7vw, 96px)" }}>
+        <SectionHeader
           title={t("featured.title")}
-          action={<SeeAllLink href={appLinks.properties}>{t("featured.viewAll")}</SeeAllLink>}
+          action={
+            <OutlinePillLink href={appLinks.properties}>
+              {t("featured.viewAll")}
+              <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden />
+            </OutlinePillLink>
+          }
         />
-        <ListingGrid listings={featuredListings} />
+        <FeaturedBento listings={featuredListings} />
       </Container>
-      <Categories />
-      <Container component="section" sx={{ pt: "clamp(64px, 8vw, 112px)" }}>
-        <SectionHeading
-          eyebrow={t("stories.eyebrow")}
+      <HowItWorks />
+      <Container component="section" sx={{ pt: "clamp(56px, 7vw, 96px)" }}>
+        <SectionHeader
           title={t("stories.title")}
-          action={<SeeAllLink href={appLinks.stories}>{t("stories.all")}</SeeAllLink>}
+          action={<OutlinePillLink href={appLinks.stories}>{t("stories.all")}</OutlinePillLink>}
         />
         <StoryGrid stories={stories} layout="feature" />
       </Container>

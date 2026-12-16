@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Providers } from "./providers";
 import { DEFAULT_LOCALE } from "@constants/locales";
@@ -15,9 +15,9 @@ const bodyFont = Inter({
   display: "swap",
 });
 
-const headingFont = Plus_Jakarta_Sans({
+const headingFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "700", "800"],
   variable: "--font-heading",
   display: "swap",
 });

@@ -31,7 +31,7 @@ export function ListingResults({ search, items, total, page, pageCount }: Listin
   return (
     <Container sx={{ py: "clamp(32px, 5vw, 56px)" }}>
       <Stack spacing={1} sx={{ mb: 3 }}>
-        <Typography variant="h1" sx={{ fontSize: "clamp(28px, 3.2vw, 40px)" }}>
+        <Typography variant="h1" sx={{ fontSize: "clamp(36px, 4.4vw, 60px)", lineHeight: 1 }}>
           {t("results.title")}
         </Typography>
         <Typography color="text.secondary" role="status">
@@ -52,7 +52,7 @@ export function ListingResults({ search, items, total, page, pageCount }: Listin
           sx={{
             alignItems: "flex-start",
             p: 4,
-            bgcolor: theme.colors.surfaceMuted,
+            bgcolor: "background.paper",
             borderRadius: theme.borderRadius.md,
           }}
         >

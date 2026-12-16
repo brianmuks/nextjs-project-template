@@ -9,7 +9,7 @@ export default function Image() {
   const t = getServerT();
   return ogCard({
     eyebrow: t("hero.eyebrow"),
-    title: t("hero.title"),
-    lines: ["Lusaka · Kitwe"],
+    title: `${t("hero.title")}${t("hero.titleAccent")}`,
+    lines: [t("hero.factOffices")],
   });
 }

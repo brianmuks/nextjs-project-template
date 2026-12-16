@@ -3,20 +3,43 @@
 import NextLink from "next/link";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
-import IconButton from "@mui/material/IconButton";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import { appConfig } from "@config/app-config";
 import { appLinks } from "@config/app-links";
 import { useAppTranslation } from "@hooks/use-app-translation";
-import { whatsAppHref } from "@lib/whatsapp-link";
 import { theme } from "@styles/theme";
+import { formatLocation, formatPrice } from "../format";
 import type { Listing } from "../types";
-import { ListingFacts, ListingPrice } from "./listing-facts";
 import { ListingImage } from "./listing-image";
+import { WhatsAppCircle } from "./whatsapp-circle";
+
+/** "For sale" / "To let", or "Land" for plots, as on the design's badges. */
+export function useListingBadge(listing: Listing) {
+  const { t } = useAppTranslation();
+  if (listing.category === "land") return { label: t("category.land"), accent: false };
+  return { label: t(`purpose.${listing.purpose}`), accent: listing.purpose === "rent" };
+}
+
+export function ListingSummaryLine({ listing }: { listing: Listing }) {
+  const { t } = useAppTranslation();
+  const price = formatPrice(listing);
+  const facts = [
+    listing.bedrooms !== null ? t("listing.beds", { count: listing.bedrooms }) : null,
+    listing.bathrooms !== null && listing.bedrooms !== null ? t("listing.baths", { count: listing.bathrooms }) : null,
+    listing.bedrooms === null ? listing.city : null,
+  ].filter(Boolean);
+
+  return (
+    <Typography component="p" sx={{ color: "text.secondary", fontSize: 14 }}>
+      <Box component="strong" sx={{ color: "text.primary" }}>
+        {price ?? t("listing.priceOnRequest")}
+      </Box>
+      {price && listing.pricePeriod === "month" && ` ${t("listing.perMonth")}`}
+      {facts.map((fact) => ` · ${fact}`)}
+    </Typography>
+  );
+}
 
 export function ListingCard({
   listing,
@@ -26,99 +49,58 @@ export function ListingCard({
   headingLevel?: "h2" | "h3";
 }) {
   const { t } = useAppTranslation();
-  const href = appLinks.property(listing.slug);
-  const listingUrl = new URL(href, appConfig.url).toString();
+  const badge = useListingBadge(listing);
 
   return (
     <Box
       component="article"
       sx={{
         position: "relative",
-        borderRadius: theme.borderRadius.md,
+        borderRadius: theme.borderRadius.lg,
         bgcolor: "background.paper",
-        boxShadow: theme.shadows.card,
-        p: 1,
+        overflow: "hidden",
         display: "flex",
         flexDirection: "column",
         transition: "transform 200ms ease, box-shadow 200ms ease",
-        "&:hover": {
-          transform: "translateY(-3px)",
-          boxShadow: "0 2px 4px rgba(18,18,18,0.05), 0 18px 40px rgba(18,18,18,0.10)",
-        },
-        "&:hover .listing-arrow": { transform: "rotate(45deg)" },
+        "&:hover": { transform: "translateY(-3px)", boxShadow: theme.shadows.card },
       }}
     >
       <Box sx={{ position: "relative" }}>
-        <ListingImage
-          image={listing.images[0]}
-          placeholderLabel={t("listing.photoComingSoon")}
-          rounded
+        <ListingImage image={listing.images[0]} placeholderLabel={t("listing.photoComingSoon")} aspectRatio="16 / 10" />
+        <Chip
+          size="small"
+          label={badge.label}
+          sx={{
+            position: "absolute",
+            top: 14,
+            left: 14,
+            height: 28,
+            fontSize: 13,
+            bgcolor: badge.accent ? "secondary.main" : "common.white",
+            color: badge.accent ? "common.white" : "text.primary",
+          }}
         />
-        <Stack direction="row" spacing={0.75} sx={{ position: "absolute", top: 12, left: 12 }}>
-          <Chip
-            size="small"
-            label={t(`purpose.${listing.purpose}`)}
-            sx={{
-              bgcolor: "rgba(255,255,255,0.92)",
-              backdropFilter: "blur(6px)",
-              color: listing.purpose === "rent" ? "secondary.main" : "text.primary",
-            }}
-          />
-          {listing.featured && (
-            <Chip
-              size="small"
-              label={t("listing.featured")}
-              sx={{ bgcolor: "rgba(18,18,18,0.72)", color: "common.white", backdropFilter: "blur(6px)" }}
-            />
-          )}
-        </Stack>
       </Box>
-      <Stack spacing={0.75} sx={{ px: 1.5, pt: 2, pb: 1.5, flex: 1 }}>
-        <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", gap: 1 }}>
-          <ListingPrice listing={listing} />
-          <ArrowOutwardIcon
-            className="listing-arrow"
-            aria-hidden
-            sx={{ fontSize: 22, mt: 0.5, transition: "transform 200ms ease" }}
-          />
+      <Stack direction="row" sx={{ p: "18px 20px", alignItems: "center", justifyContent: "space-between", gap: 1.5, flex: 1 }}>
+        <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+          <Typography component={headingLevel} sx={{ m: 0, fontSize: 17, fontWeight: 700, lineHeight: 1.3 }}>
+            {/* The link covers the whole card; the WhatsApp button sits above it. */}
+            <Link
+              component={NextLink}
+              href={appLinks.property(listing.slug)}
+              color="inherit"
+              underline="none"
+              sx={{ "&::after": { content: '""', position: "absolute", inset: 0 } }}
+            >
+              {listing.title}
+            </Link>
+          </Typography>
+          <Typography component="p" sx={{ fontSize: 13, color: "text.secondary" }}>
+            {formatLocation(listing)}
+          </Typography>
+          <ListingSummaryLine listing={listing} />
         </Stack>
-        <Typography
-          component={headingLevel}
-          sx={{ m: 0, fontSize: 16, fontWeight: 600, lineHeight: 1.35 }}
-        >
-          {/* The link covers the whole card; the WhatsApp button sits above it. */}
-          <Link
-            component={NextLink}
-            href={href}
-            color="inherit"
-            underline="none"
-            sx={{ "&::after": { content: '""', position: "absolute", inset: 0, borderRadius: "inherit" } }}
-          >
-            {listing.title}
-          </Link>
-        </Typography>
-        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1, pt: 0.5 }}>
-          <ListingFacts listing={listing} />
-          <IconButton
-            component="a"
-            href={whatsAppHref(t("whatsapp.listingMessage", { title: listing.title, url: listingUrl }))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("whatsapp.askAbout", { title: listing.title })}
-            sx={{
-              position: "relative",
-              zIndex: 1,
-              width: 44,
-              height: 44,
-              flex: "0 0 auto",
-              bgcolor: "whatsapp.main",
-              color: "common.white",
-              "&:hover": { bgcolor: "whatsapp.dark" },
-            }}
-          >
-            <WhatsAppIcon fontSize="small" />
-          </IconButton>
-        </Stack>
+        <WhatsAppCircle listing={listing} />
       </Stack>
     </Box>
   );

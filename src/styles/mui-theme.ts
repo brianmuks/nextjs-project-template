@@ -61,15 +61,15 @@ export const muiTheme = createTheme({
   ] as unknown as Shadows,
   typography: {
     fontFamily: theme.typography.body,
-    h1: { fontFamily: headingFont, fontWeight: 800, letterSpacing: "-0.02em" },
-    h2: { fontFamily: headingFont, fontWeight: 800, letterSpacing: "-0.015em" },
+    h1: { fontFamily: headingFont, fontWeight: 800, letterSpacing: "-0.035em" },
+    h2: { fontFamily: headingFont, fontWeight: 800, letterSpacing: "-0.03em" },
     h3: { fontFamily: headingFont, fontWeight: 700 },
     h4: { fontFamily: headingFont, fontWeight: 800 },
     h5: { fontFamily: headingFont, fontWeight: 700 },
     h6: { fontFamily: headingFont, fontWeight: 700 },
     overline: {
       fontWeight: 600,
-      letterSpacing: "0.12em",
+      letterSpacing: "0.08em",
       fontSize: "0.8125rem",
       lineHeight: 1.5,
     },
@@ -84,15 +84,15 @@ export const muiTheme = createTheme({
         disableElevation: true,
       },
       styleOverrides: {
-        root: { minHeight: 44, borderRadius: 999, paddingInline: 20 },
-        sizeLarge: { minHeight: 52, paddingInline: 28 },
+        root: { minHeight: 44, borderRadius: 999, paddingInline: 20, fontWeight: 600 },
+        sizeLarge: { minHeight: 54, paddingInline: 26, fontWeight: 700 },
         outlined: { borderWidth: 1.5 },
       },
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        root: { borderRadius: 12, backgroundColor: theme.colors.surface },
-        notchedOutline: { borderColor: theme.colors.inputBorder },
+        root: { borderRadius: 14, backgroundColor: theme.colors.surfaceMuted },
+        notchedOutline: { borderColor: "transparent" },
       },
     },
     MuiChip: {

@@ -2,117 +2,177 @@
 
 import NextLink from "next/link";
 import Box from "@mui/material/Box";
-import Link from "@mui/material/Link";
+import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { Container } from "@components/ui/container";
+import CheckIcon from "@mui/icons-material/Check";
+import NorthEastIcon from "@mui/icons-material/NorthEast";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import { appLinks } from "@config/app-links";
+import { formatPrice } from "@features/listings/format";
+import { ListingImage } from "@features/listings/components/listing-image";
 import { ListingSearchForm } from "@features/listings/components/listing-search-form";
+import type { Listing } from "@features/listings/types";
 import { useAppTranslation } from "@hooks/use-app-translation";
 import { theme } from "@styles/theme";
 
-export function Hero() {
-  const { t } = useAppTranslation();
+// Collage tiles: a listing photo when there is one, else a tinted panel.
+const TILES = [
+  { area: { gridColumn: "1 / 4", gridRow: "1 / 3" }, tint: "#DCD5C7" },
+  { area: { gridColumn: "4 / 6", gridRow: "1 / 2" }, tint: "#CFE0D5" },
+  { area: { gridColumn: "4 / 6", gridRow: "2 / 3" }, tint: "#F0DCCD" },
+];
 
-  const popular = [
-    { label: t("hero.popularHouses"), href: `${appLinks.properties}?category=house&q=Lusaka` },
-    { label: t("hero.popularFlats"), href: `${appLinks.properties}?purpose=rent&category=apartment` },
-    { label: t("hero.popularPlots"), href: `${appLinks.properties}?purpose=sale&category=land` },
-    { label: t("hero.popularOffices"), href: `${appLinks.properties}?purpose=rent&category=commercial` },
-  ];
+export function Hero({ featured }: { featured?: Listing }) {
+  const { t } = useAppTranslation();
+  const photos = featured?.images ?? [];
+  const price = featured ? formatPrice(featured) : null;
 
   return (
-    <Container component="section" sx={{ pt: { xs: 2, md: 3 } }}>
-      <Box
-        sx={{
-          position: "relative",
-          overflow: "hidden",
-          borderRadius: { xs: theme.borderRadius.md, md: theme.borderRadius.lg },
-          color: "common.white",
-          minHeight: { xs: 520, md: 600 },
-          display: "flex",
-          alignItems: "flex-end",
-          // Warm dusk gradient until the hero photo is supplied. A photo goes
-          // in as a next/image with `fill` under the same overlay.
-          background: `
-            radial-gradient(120% 90% at 85% 10%, rgba(217,0,0,0.28), transparent 55%),
-            radial-gradient(80% 70% at 10% 100%, rgba(255,186,120,0.22), transparent 60%),
-            linear-gradient(160deg, #2A2522 0%, #151312 70%)`,
-        }}
-      >
-        {/* Subtle architectural grid so the empty hero still has texture. */}
+    <Box
+      component="section"
+      sx={{
+        maxWidth: theme.layout.maxWidth,
+        mx: "auto",
+        px: theme.layout.gutter,
+        pt: "clamp(28px, 4vw, 56px)",
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "clamp(28px, 4vw, 56px)",
+        alignItems: "center",
+      }}
+    >
+      <Stack spacing={2.75} sx={{ flex: "1 1 520px", minWidth: 0 }}>
         <Box
-          aria-hidden
+          component="p"
           sx={{
-            position: "absolute",
-            inset: 0,
-            opacity: 0.07,
-            backgroundImage:
-              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            maskImage: "linear-gradient(180deg, #000 0%, transparent 85%)",
-          }}
-        />
-        <Stack
-          spacing={2.5}
-          sx={{
-            position: "relative",
-            width: "100%",
-            p: { xs: 3, sm: 5, md: 7 },
+            m: 0,
+            alignSelf: "flex-start",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 1,
+            px: 1.75,
+            py: 1,
+            borderRadius: 999,
+            bgcolor: "#F6E4D8",
+            color: "#7A3412",
+            fontSize: 13,
+            fontWeight: 600,
           }}
         >
-          <Typography
-            variant="overline"
-            component="p"
-            sx={{ color: "rgba(255,255,255,0.75)" }}
-          >
-            {t("hero.eyebrow")}
-          </Typography>
-          <Typography
-            variant="h1"
+          <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "secondary.main" }} />
+          {t("hero.eyebrow")}
+        </Box>
+        <Typography
+          variant="h1"
+          sx={{ m: 0, fontSize: "clamp(44px, 6.2vw, 92px)", lineHeight: 0.95, letterSpacing: "-0.04em" }}
+        >
+          {t("hero.title")}
+          <Box component="span" sx={{ color: "secondary.main" }}>
+            {t("hero.titleAccent")}
+          </Box>
+        </Typography>
+        <Typography sx={{ fontSize: "clamp(16px, 1.5vw, 19px)", color: "text.secondary", maxWidth: 520 }}>
+          {t("hero.description")}
+        </Typography>
+        <Box sx={{ pt: 0.75 }}>
+          <ListingSearchForm variant="hero" />
+        </Box>
+        <Stack
+          direction="row"
+          sx={{ flexWrap: "wrap", gap: "10px 24px", fontSize: 14, color: theme.colors.textSubtle }}
+        >
+          {[
+            { Icon: WhatsAppIcon, color: theme.colors.whatsapp, text: t("hero.factWhatsApp") },
+            { Icon: PlaceOutlinedIcon, color: theme.colors.text, text: t("hero.factOffices") },
+            { Icon: CheckIcon, color: theme.colors.text, text: t("hero.factServices") },
+          ].map(({ Icon, color, text }) => (
+            <Box key={text} component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 1 }}>
+              <Icon sx={{ fontSize: 18, color }} aria-hidden />
+              {text}
+            </Box>
+          ))}
+        </Stack>
+      </Stack>
+
+      <Box sx={{ flex: "1 1 440px", minWidth: 0, position: "relative", pb: 3.5 }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+            gridTemplateRows: "repeat(2, minmax(0, 1fr))",
+            gap: 1.5,
+            height: { xs: 340, sm: "clamp(400px, 42vw, 600px)" },
+          }}
+        >
+          {TILES.map((tile, index) => (
+            <Box
+              key={tile.tint}
+              aria-hidden={!photos[index]}
+              sx={{
+                ...tile.area,
+                position: "relative",
+                borderRadius: theme.borderRadius.lg,
+                overflow: "hidden",
+                bgcolor: tile.tint,
+                "& > div": { height: "100%", aspectRatio: "auto", bgcolor: "transparent" },
+              }}
+            >
+              {photos[index] && (
+                <ListingImage image={photos[index]} placeholderLabel="" sizes="(max-width: 900px) 100vw, 600px" priority={index === 0} />
+              )}
+            </Box>
+          ))}
+        </Box>
+        {featured && (
+          <Stack
+            direction="row"
+            spacing={1.75}
             sx={{
-              fontSize: "clamp(40px, 6.4vw, 88px)",
-              lineHeight: 0.98,
-              letterSpacing: "-0.035em",
-              maxWidth: 900,
-              m: 0,
+              position: "absolute",
+              left: 16,
+              right: 16,
+              bottom: 0,
+              maxWidth: 340,
+              bgcolor: "background.paper",
+              borderRadius: "20px",
+              p: "14px 14px 14px 16px",
+              alignItems: "center",
+              boxShadow: "0 18px 40px rgba(20,32,27,0.16)",
             }}
           >
-            {t("hero.title")}
-          </Typography>
-          <Typography
-            sx={{ fontSize: "clamp(16px, 1.5vw, 19px)", color: "rgba(255,255,255,0.8)", maxWidth: 560 }}
-          >
-            {t("hero.description")}
-          </Typography>
-          <Box sx={{ pt: 2 }}>
-            <ListingSearchForm variant="hero" />
-          </Box>
-          <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1, fontSize: 14 }}>
-            {popular.map((item) => (
-              <Link
-                key={item.href}
-                component={NextLink}
-                href={item.href}
-                color="inherit"
-                underline="none"
-                sx={{
-                  py: 0.875,
-                  px: 1.75,
-                  bgcolor: "rgba(255,255,255,0.1)",
-                  backdropFilter: "blur(8px)",
-                  border: "1px solid rgba(255,255,255,0.18)",
-                  borderRadius: 999,
-                  transition: "background-color 150ms",
-                  "&:hover": { bgcolor: "rgba(255,255,255,0.2)" },
-                }}
+            <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
+              <Typography
+                component="span"
+                sx={{ fontSize: 12, fontWeight: 700, color: "secondary.main", textTransform: "uppercase", letterSpacing: "0.08em" }}
               >
-                {item.label}
-              </Link>
-            ))}
+                {t("listing.featured")}
+              </Typography>
+              <Typography component="span" noWrap sx={{ fontWeight: 700, fontSize: 15 }}>
+                {featured.title}
+              </Typography>
+              <Typography component="span" sx={{ fontSize: 14, color: "text.secondary" }}>
+                {[price, t(`purpose.${featured.purpose}`).toLowerCase()].filter(Boolean).join(" · ")}
+              </Typography>
+            </Stack>
+            <IconButton
+              component={NextLink}
+              href={appLinks.property(featured.slug)}
+              aria-label={t("hero.viewFeatured", { title: featured.title })}
+              sx={{
+                width: 44,
+                height: 44,
+                bgcolor: "primary.main",
+                color: "common.white",
+                "&:hover": { bgcolor: "primary.dark" },
+              }}
+            >
+              <NorthEastIcon sx={{ fontSize: 18 }} />
+            </IconButton>
           </Stack>
-        </Stack>
+        )}
       </Box>
-    </Container>
+    </Box>
   );
 }

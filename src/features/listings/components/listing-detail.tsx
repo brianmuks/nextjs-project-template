@@ -131,7 +131,7 @@ export function ListingDetail({ listing, similar }: ListingDetailProps) {
             <Typography variant="h2" sx={{ fontSize: 24 }}>
               {t("listing.overview")}
             </Typography>
-            <Typography sx={{ color: theme.colors.textSubtle, whiteSpace: "pre-line" }}>
+            <Typography sx={{ color: theme.colors.textMuted, whiteSpace: "pre-line" }}>
               {listing.description}
             </Typography>
           </Stack>
@@ -149,7 +149,7 @@ export function ListingDetail({ listing, similar }: ListingDetailProps) {
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
                   gap: 1,
-                  color: theme.colors.textSubtle,
+                  color: theme.colors.textMuted,
                 }}
               >
                 {listing.features.map((feature) => (
@@ -190,15 +190,16 @@ export function ListingDetail({ listing, similar }: ListingDetailProps) {
           sx={{
             position: { md: "sticky" },
             top: { md: 96 },
-            bgcolor: theme.colors.surfaceMuted,
-            borderRadius: theme.borderRadius.lg,
+            bgcolor: "primary.main",
+            color: "common.white",
+            borderRadius: theme.borderRadius.xl,
             p: 2.5,
           }}
         >
-          <Typography variant="h2" sx={{ fontSize: 22, mb: 1 }}>
+          <Typography variant="h2" sx={{ fontSize: 26, mb: 1, px: 0.5 }}>
             {t("listing.interested")}
           </Typography>
-          <Typography sx={{ color: theme.colors.textSubtle, mb: 2, fontSize: 15 }}>
+          <Typography sx={{ color: theme.colors.textOnDark, mb: 2, fontSize: 15 }}>
             {t("listing.interestedDescription")}
           </Typography>
           <InquiryForm

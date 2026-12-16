@@ -41,7 +41,7 @@ export function StoryArticle({ story, more }: { story: Story; more: Story[] }) {
             <Typography variant="h1" sx={{ fontSize: "clamp(30px, 4vw, 48px)", lineHeight: 1.1 }}>
               {story.title}
             </Typography>
-            <Typography sx={{ fontSize: 19, color: theme.colors.textSubtle }}>
+            <Typography sx={{ fontSize: 19, color: theme.colors.textMuted }}>
               {story.excerpt}
             </Typography>
           </Stack>

@@ -48,4 +48,19 @@ export const sampleStories: Story[] = [
     ],
     publishedAt: "2026-11-12T08:00:00.000Z",
   },
+  {
+    slug: "where-lusaka-is-growing-next",
+    title: "Where Lusaka is growing next",
+    excerpt:
+      "New roads and estates are pulling the city outwards. A look at the areas to watch.",
+    category: "Market",
+    readingMinutes: 3,
+    coverImage: null,
+    body: [
+      "Sample story. The Fairworld team will replace this text with the published article.",
+      "New road links and gated estates are drawing buyers to the edges of the city.",
+      "Prices in established suburbs keep rising, which pushes first-time buyers towards newer areas.",
+    ],
+    publishedAt: "2026-11-02T08:00:00.000Z",
+  },
 ];

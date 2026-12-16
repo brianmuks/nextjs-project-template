@@ -12,71 +12,107 @@ import { useAppTranslation } from "@hooks/use-app-translation";
 import { theme } from "@styles/theme";
 import type { Story } from "../types";
 
+function StoryMeta({ story, size = 13 }: { story: Story; size?: number }) {
+  const { t } = useAppTranslation();
+  return (
+    <Typography
+      component="p"
+      sx={{
+        fontSize: size,
+        fontWeight: 600,
+        color: "secondary.main",
+        textTransform: "uppercase",
+        letterSpacing: "0.08em",
+      }}
+    >
+      {t("stories.meta", { category: story.category, minutes: story.readingMinutes })}
+    </Typography>
+  );
+}
+
 export function StoryCard({
   story,
   variant = "default",
 }: {
   story: Story;
-  /** "compact" puts a small cover beside the text. */
+  /** "compact": a small cover beside the title, for lists. */
   variant?: "default" | "compact";
 }) {
   const { t } = useAppTranslation();
   const href = appLinks.story(story.slug);
 
-  const compact = variant === "compact";
+  if (variant === "compact") {
+    return (
+      <Stack component="article" direction="row" spacing={2.25} sx={{ py: 2 }}>
+        <Box sx={{ flex: "0 0 132px" }}>
+          <ListingImage image={story.coverImage ?? undefined} placeholderLabel="" aspectRatio="132 / 112" rounded={theme.borderRadius.sm} sizes="132px" />
+        </Box>
+        <Stack spacing={0.75} sx={{ minWidth: 0 }}>
+          <StoryMeta story={story} size={12} />
+          <Typography component="h3" sx={{ m: 0, fontSize: 18, fontWeight: 700, lineHeight: 1.3 }}>
+            <Link component={NextLink} href={href} color="inherit" underline="hover">
+              {story.title}
+            </Link>
+          </Typography>
+          <Link
+            component={NextLink}
+            href={href}
+            color="text.primary"
+            aria-label={t("stories.readMoreAbout", { title: story.title })}
+            sx={{ fontWeight: 600, fontSize: 14, alignSelf: "flex-start" }}
+          >
+            {t("stories.readMore")}
+          </Link>
+        </Stack>
+      </Stack>
+    );
+  }
 
   return (
-    <Stack
-      component="article"
-      direction={compact ? "row" : "column"}
-      spacing={compact ? 2.5 : 1.5}
-      sx={compact ? { alignItems: "center" } : undefined}
-    >
-      <Box sx={{ flex: compact ? "0 0 40%" : undefined, width: compact ? undefined : "100%" }}>
-        <ListingImage
-          image={story.coverImage ?? undefined}
-          placeholderLabel={compact ? "" : t("stories.coverComingSoon")}
-          aspectRatio={compact ? "4 / 3" : "16 / 10"}
-          rounded={theme.borderRadius.md}
-        />
-      </Box>
-      <Stack spacing={1.25} sx={{ minWidth: 0 }}>
-      <Typography variant="body2" color="text.secondary">
-        {t("stories.meta", { category: story.category, minutes: story.readingMinutes })}
-      </Typography>
+    <Stack component="article" spacing={2}>
+      <ListingImage
+        image={story.coverImage ?? undefined}
+        placeholderLabel={t("stories.coverComingSoon")}
+        aspectRatio="16 / 9"
+        rounded={theme.borderRadius.md}
+      />
+      <StoryMeta story={story} />
       <Typography
         component="h3"
-        variant="h5"
-        sx={{ fontSize: compact ? 18 : "clamp(21px, 2vw, 28px)", lineHeight: 1.25, m: 0 }}
+        sx={{
+          m: 0,
+          fontFamily: theme.typography.heading,
+          fontSize: "clamp(24px, 2.4vw, 32px)",
+          fontWeight: 700,
+          lineHeight: 1.12,
+          letterSpacing: "-0.02em",
+        }}
       >
         <Link component={NextLink} href={href} color="inherit" underline="hover">
           {story.title}
         </Link>
       </Typography>
-      {!compact && (
-        <Typography sx={{ color: theme.colors.textSubtle, fontSize: 15 }}>
-          {story.excerpt}
-        </Typography>
-      )}
+      <Typography sx={{ color: "text.secondary", maxWidth: 620 }}>{story.excerpt}</Typography>
       <Link
         component={NextLink}
         href={href}
-        color="secondary"
-        underline="hover"
+        color="text.primary"
+        underline="none"
         aria-label={t("stories.readMoreAbout", { title: story.title })}
         sx={{
+          alignSelf: "flex-start",
           display: "inline-flex",
           alignItems: "center",
-          gap: 0.75,
+          gap: 1,
           minHeight: 44,
           fontWeight: 700,
-          alignSelf: "flex-start",
+          borderBottom: "2px solid",
+          borderColor: "secondary.main",
         }}
       >
         {t("stories.readMore")}
         <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden />
       </Link>
-      </Stack>
     </Stack>
   );
 }

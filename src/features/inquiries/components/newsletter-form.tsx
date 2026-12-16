@@ -3,13 +3,10 @@
 import { useActionState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import InputBase from "@mui/material/InputBase";
 import Typography from "@mui/material/Typography";
 import { useAppTranslation } from "@hooks/use-app-translation";
-import {
-  subscribeNewsletter,
-  type NewsletterFormState,
-} from "../actions/subscribe-newsletter";
+import { theme } from "@styles/theme";
+import { subscribeNewsletter, type NewsletterFormState } from "../actions/subscribe-newsletter";
 
 const initialState: NewsletterFormState = { status: "idle" };
 
@@ -19,7 +16,7 @@ export function NewsletterForm() {
 
   if (state.status === "success") {
     return (
-      <Typography role="status" sx={{ fontWeight: 600 }}>
+      <Typography role="status" sx={{ flex: "1 1 420px", fontWeight: 600 }}>
         {t("newsletter.success")}
       </Typography>
     );
@@ -33,7 +30,7 @@ export function NewsletterForm() {
       action={formAction}
       noValidate
       aria-label={t("newsletter.formLabel")}
-      sx={{ flex: "1 1 380px", display: "flex", flexWrap: "wrap", gap: 1.25 }}
+      sx={{ flex: "1 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}
     >
       <Box
         component="input"
@@ -44,38 +41,55 @@ export function NewsletterForm() {
         aria-hidden
         sx={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }}
       />
-      <Box
-        component="label"
-        sx={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: 0.75, fontSize: 13, color: "text.secondary" }}
-      >
+      <Box component="label" htmlFor="newsletter-email" sx={{ fontSize: 14, fontWeight: 600 }}>
         {t("newsletter.email")}
-        <InputBase
+      </Box>
+      <Box
+        sx={{
+          display: "flex",
+          gap: 0.75,
+          p: 0.75,
+          bgcolor: "background.paper",
+          border: 1,
+          borderColor: error ? "error.main" : "divider",
+          borderRadius: 999,
+          "&:focus-within": { borderColor: "text.primary" },
+        }}
+      >
+        <Box
+          component="input"
           key={state.status === "error" ? state.email : "fresh"}
+          id="newsletter-email"
           name="email"
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
           defaultValue={state.status === "error" ? state.email : ""}
           required
-          inputProps={{
-            "aria-invalid": Boolean(error),
-            "aria-describedby": error ? "newsletter-error" : undefined,
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "newsletter-error" : "newsletter-hint"}
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            minHeight: 48,
+            border: 0,
+            px: 2,
+            font: `400 16px ${theme.typography.body}`,
+            bgcolor: "transparent",
+            outline: "none",
           }}
-          sx={{ bgcolor: "common.white", border: 1, borderColor: "divider", borderRadius: 999, px: 2.25, minHeight: 52, fontSize: 15 }}
         />
+        <Button type="submit" variant="contained" disabled={pending} sx={{ minHeight: 48, px: 2.75, fontWeight: 700 }}>
+          {pending ? t("newsletter.submitting") : t("newsletter.submit")}
+        </Button>
       </Box>
-      <Button
-        type="submit"
-        color="secondary"
-        variant="contained"
-        disabled={pending}
-        sx={{ alignSelf: "flex-end", minHeight: 52, px: 3.5, fontWeight: 700 }}
-      >
-        {pending ? t("newsletter.submitting") : t("newsletter.submit")}
-      </Button>
-      {error && (
-        <Typography id="newsletter-error" role="alert" sx={{ width: "100%", color: "error.main", fontSize: 14 }}>
+      {error ? (
+        <Typography id="newsletter-error" role="alert" sx={{ color: "error.main", fontSize: 13 }}>
           {error}
+        </Typography>
+      ) : (
+        <Typography id="newsletter-hint" sx={{ color: "text.secondary", fontSize: 13 }}>
+          {t("newsletter.description")}
         </Typography>
       )}
     </Box>
