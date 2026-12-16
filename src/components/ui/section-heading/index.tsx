@@ -28,14 +28,14 @@ export function SectionHeading({
     >
       <Stack spacing={0.75} sx={{ maxWidth: 620 }}>
         {eyebrow && (
-          <Typography variant="overline" color="secondary" component="p">
+          <Typography variant="overline" color="text.secondary" component="p">
             {eyebrow}
           </Typography>
         )}
         <Typography
           variant="h2"
           component={component}
-          sx={{ fontSize: "clamp(28px, 3.2vw, 40px)", lineHeight: 1.1 }}
+          sx={{ fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.03em" }}
         >
           {title}
         </Typography>

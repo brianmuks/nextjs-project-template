@@ -11,7 +11,8 @@ type ListingImageProps = {
   aspectRatio?: string;
   priority?: boolean;
   sizes?: string;
-  rounded?: boolean;
+  /** true for the default radius, or a CSS radius. */
+  rounded?: boolean | string;
 };
 
 // Listing photo, or a neutral placeholder until photos are migrated.
@@ -31,7 +32,8 @@ export function ListingImage({
         aspectRatio,
         bgcolor: theme.colors.imagePlaceholder,
         overflow: "hidden",
-        borderRadius: rounded ? theme.borderRadius.md : 0,
+        borderRadius:
+          typeof rounded === "string" ? rounded : rounded ? theme.borderRadius.sm : 0,
       }}
     >
       {image ? (

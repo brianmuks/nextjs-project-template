@@ -36,8 +36,13 @@ function SeeAllLink({ href, children }: { href: string; children: React.ReactNod
         alignItems: "center",
         gap: 0.75,
         minHeight: 44,
-        fontWeight: 700,
-        borderBottom: "2px solid",
+        px: 2.25,
+        fontWeight: 600,
+        border: 1,
+        borderColor: "divider",
+        borderRadius: 999,
+        bgcolor: "background.paper",
+        "&:hover": { borderColor: "text.primary" },
       }}
     >
       {children}
@@ -50,25 +55,26 @@ export function InquirySection({ id = "contact" }: { id?: string }) {
   const { t } = useAppTranslation();
 
   return (
-    <Container component="section" id={id} sx={{ pt: "clamp(56px, 7vw, 96px)" }}>
+    <Container component="section" id={id} sx={{ pt: "clamp(64px, 8vw, 112px)" }}>
       <Box
         sx={{
           display: "flex",
           flexWrap: "wrap",
           gap: 4,
-          bgcolor: theme.colors.surfaceMuted,
+          bgcolor: "primary.main",
+          color: "common.white",
           borderRadius: theme.borderRadius.lg,
           p: "clamp(24px, 4vw, 56px)",
         }}
       >
         <Stack spacing={2} sx={{ flex: "1 1 340px", minWidth: 0 }}>
-          <Typography variant="overline" color="secondary" component="p">
+          <Typography variant="overline" component="p" sx={{ color: "rgba(255,255,255,0.7)" }}>
             {t("inquiry.eyebrow")}
           </Typography>
-          <Typography variant="h2" sx={{ fontSize: "clamp(28px, 3.2vw, 40px)", lineHeight: 1.1 }}>
+          <Typography variant="h2" sx={{ fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>
             {t("inquiry.title")}
           </Typography>
-          <Typography sx={{ color: theme.colors.textSubtle }}>{t("inquiry.description")}</Typography>
+          <Typography sx={{ color: "rgba(255,255,255,0.75)" }}>{t("inquiry.description")}</Typography>
           <ButtonLink
             href={whatsAppHref(t("whatsapp.generalMessage"))}
             external
@@ -82,7 +88,7 @@ export function InquirySection({ id = "contact" }: { id?: string }) {
           <Stack spacing={0.75} sx={{ pt: 1, fontSize: 15 }}>
             <span>{appConfig.contact.phone}</span>
             <span>{appConfig.contact.email}</span>
-            <Box component="span" sx={{ color: theme.colors.textSubtle }}>
+            <Box component="span" sx={{ color: "rgba(255,255,255,0.7)" }}>
               {appConfig.contact.address}
             </Box>
           </Stack>
@@ -102,8 +108,7 @@ export function NewsletterSection() {
     <Container component="section" sx={{ py: "clamp(48px, 6vw, 80px)" }}>
       <Box
         sx={{
-          bgcolor: "primary.main",
-          color: "common.white",
+          bgcolor: theme.colors.surfaceMuted,
           borderRadius: theme.borderRadius.lg,
           p: "clamp(24px, 4vw, 48px)",
           display: "flex",
@@ -117,7 +122,7 @@ export function NewsletterSection() {
           <Typography variant="h2" sx={{ fontSize: "clamp(24px, 2.6vw, 32px)" }}>
             {t("newsletter.title")}
           </Typography>
-          <Typography sx={{ color: "#CFCFCF" }}>{t("newsletter.description")}</Typography>
+          <Typography color="text.secondary">{t("newsletter.description")}</Typography>
         </Stack>
         <NewsletterForm />
       </Box>
@@ -136,7 +141,7 @@ export function LandingPage({ featuredListings, stories }: LandingPageProps) {
   return (
     <>
       <Hero />
-      <Container component="section" sx={{ pt: "clamp(48px, 7vw, 88px)" }}>
+      <Container component="section" sx={{ pt: "clamp(64px, 8vw, 112px)" }}>
         <SectionHeading
           eyebrow={t("featured.eyebrow")}
           title={t("featured.title")}
@@ -145,13 +150,13 @@ export function LandingPage({ featuredListings, stories }: LandingPageProps) {
         <ListingGrid listings={featuredListings} />
       </Container>
       <Categories />
-      <Container component="section" sx={{ pt: "clamp(56px, 7vw, 96px)" }}>
+      <Container component="section" sx={{ pt: "clamp(64px, 8vw, 112px)" }}>
         <SectionHeading
           eyebrow={t("stories.eyebrow")}
           title={t("stories.title")}
           action={<SeeAllLink href={appLinks.stories}>{t("stories.all")}</SeeAllLink>}
         />
-        <StoryGrid stories={stories} />
+        <StoryGrid stories={stories} layout="feature" />
       </Container>
       <InquirySection />
       <NewsletterSection />

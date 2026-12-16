@@ -66,7 +66,7 @@ export function ListingDetail({ listing, similar }: ListingDetailProps) {
           aspectRatio="16 / 9"
           sizes="(max-width: 1240px) 100vw, 1160px"
           priority
-          rounded
+          rounded={theme.borderRadius.lg}
         />
         {gallery.length > 0 && (
           <Box

@@ -47,8 +47,11 @@ export function ListingSearchForm({ variant, initial = {} }: ListingSearchFormPr
     router.push(`${appLinks.properties}${toSearchQuery(search)}`);
   };
 
-  const fieldSx = { "& .MuiInputBase-root": { bgcolor: "background.paper" } };
   const isHero = variant === "hero";
+  const fieldSx = {
+    "& .MuiInputBase-root": { bgcolor: isHero ? theme.colors.background : "background.paper" },
+    ...(isHero && { "& .MuiOutlinedInput-notchedOutline": { borderColor: "transparent" } }),
+  };
   const categoryFixedByTab = isHero && Boolean(tab.category);
 
   return (
@@ -64,9 +67,9 @@ export function ListingSearchForm({ variant, initial = {} }: ListingSearchFormPr
           ? {
               bgcolor: "background.paper",
               color: "text.primary",
-              borderRadius: theme.borderRadius.md,
-              p: 1,
-              maxWidth: 980,
+              borderRadius: { xs: theme.borderRadius.md, md: "28px" },
+              p: 1.25,
+              maxWidth: 1040,
               boxShadow: theme.shadows.md,
             }
           : {}
@@ -84,7 +87,9 @@ export function ListingSearchForm({ variant, initial = {} }: ListingSearchFormPr
                   aria-pressed={active}
                   onClick={() => setTab(item)}
                   variant={active ? "contained" : "text"}
+                  size="small"
                   sx={{
+                    minHeight: 38,
                     px: 2.25,
                     whiteSpace: "nowrap",
                     color: active ? "common.white" : theme.colors.textSubtle,
@@ -188,7 +193,7 @@ export function ListingSearchForm({ variant, initial = {} }: ListingSearchFormPr
           variant="contained"
           size="large"
           startIcon={<SearchIcon />}
-          sx={{ minHeight: 56, fontWeight: 700 }}
+          sx={{ minHeight: 56, fontWeight: 700, borderRadius: { xs: 999, md: "18px" } }}
         >
           {t("search.submit")}
         </Button>

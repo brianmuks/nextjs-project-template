@@ -1,4 +1,4 @@
-import { createTheme } from "@mui/material/styles";
+import { createTheme, type Shadows } from "@mui/material/styles";
 import { theme } from "./theme";
 
 const headingFont = theme.typography.heading;
@@ -55,6 +55,10 @@ export const muiTheme = createTheme({
   shape: {
     borderRadius: 8,
   },
+  shadows: [
+    "none",
+    ...Array(24).fill(theme.shadows.card),
+  ] as unknown as Shadows,
   typography: {
     fontFamily: theme.typography.body,
     h1: { fontFamily: headingFont, fontWeight: 800, letterSpacing: "-0.02em" },
@@ -64,8 +68,8 @@ export const muiTheme = createTheme({
     h5: { fontFamily: headingFont, fontWeight: 700 },
     h6: { fontFamily: headingFont, fontWeight: 700 },
     overline: {
-      fontWeight: 700,
-      letterSpacing: "0.08em",
+      fontWeight: 600,
+      letterSpacing: "0.12em",
       fontSize: "0.8125rem",
       lineHeight: 1.5,
     },
@@ -80,14 +84,14 @@ export const muiTheme = createTheme({
         disableElevation: true,
       },
       styleOverrides: {
-        root: { minHeight: 44, borderRadius: 8 },
-        sizeLarge: { minHeight: 50 },
+        root: { minHeight: 44, borderRadius: 999, paddingInline: 20 },
+        sizeLarge: { minHeight: 52, paddingInline: 28 },
         outlined: { borderWidth: 1.5 },
       },
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        root: { borderRadius: 8 },
+        root: { borderRadius: 12, backgroundColor: theme.colors.surface },
         notchedOutline: { borderColor: theme.colors.inputBorder },
       },
     },

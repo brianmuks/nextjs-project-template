@@ -46,7 +46,7 @@ export function NewsletterForm() {
       />
       <Box
         component="label"
-        sx={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: 0.75, fontSize: 13, color: "#CFCFCF" }}
+        sx={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: 0.75, fontSize: 13, color: "text.secondary" }}
       >
         {t("newsletter.email")}
         <InputBase
@@ -61,7 +61,7 @@ export function NewsletterForm() {
             "aria-invalid": Boolean(error),
             "aria-describedby": error ? "newsletter-error" : undefined,
           }}
-          sx={{ bgcolor: "common.white", borderRadius: 2.5, px: 1.75, minHeight: 48, fontSize: 15 }}
+          sx={{ bgcolor: "common.white", border: 1, borderColor: "divider", borderRadius: 999, px: 2.25, minHeight: 52, fontSize: 15 }}
         />
       </Box>
       <Button
@@ -69,12 +69,12 @@ export function NewsletterForm() {
         color="secondary"
         variant="contained"
         disabled={pending}
-        sx={{ alignSelf: "flex-end", minHeight: 48, px: 3, fontWeight: 700 }}
+        sx={{ alignSelf: "flex-end", minHeight: 52, px: 3.5, fontWeight: 700 }}
       >
         {pending ? t("newsletter.submitting") : t("newsletter.submit")}
       </Button>
       {error && (
-        <Typography id="newsletter-error" role="alert" sx={{ width: "100%", color: "#FF8A80", fontSize: 14 }}>
+        <Typography id="newsletter-error" role="alert" sx={{ width: "100%", color: "error.main", fontSize: 14 }}>
           {error}
         </Typography>
       )}

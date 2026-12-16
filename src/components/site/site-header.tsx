@@ -13,7 +13,6 @@ import MenuIcon from "@mui/icons-material/Menu";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import { ButtonLink } from "@components/ui/button-link";
 import { Container } from "@components/ui/container";
-import { appConfig } from "@config/app-config";
 import { appLinks } from "@config/app-links";
 import { useAppTranslation } from "@hooks/use-app-translation";
 import { whatsAppHref } from "@lib/whatsapp-link";
@@ -37,47 +36,11 @@ export function SiteHeader() {
 
   return (
     <>
-      <Box sx={{ bgcolor: "primary.main", color: "common.white", fontSize: 13 }}>
-        <Container
-          sx={{
-            py: 1,
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "8px 24px",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Stack direction="row" sx={{ flexWrap: "wrap", gap: "4px 20px" }}>
-            <Link
-              href={`tel:${appConfig.contact.phone.replace(/\s/g, "")}`}
-              color="inherit"
-              underline="hover"
-            >
-              {appConfig.contact.phone}
-            </Link>
-            <Box component="span" sx={{ color: "#C9C9C9" }}>
-              {t("utility.offices", { offices: appConfig.contact.offices })}
-            </Box>
-          </Stack>
-          <Link
-            href={whatsAppHref(t("whatsapp.generalMessage"))}
-            target="_blank"
-            rel="noopener noreferrer"
-            color="inherit"
-            underline="hover"
-            sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, fontWeight: 600 }}
-          >
-            <WhatsAppIcon sx={{ fontSize: 16, color: "#3FD47A" }} aria-hidden />
-            {t("utility.whatsapp")}
-          </Link>
-        </Container>
-      </Box>
-
       <Box
         component="header"
         sx={{
-          bgcolor: "background.paper",
+          bgcolor: "rgba(250, 248, 245, 0.82)",
+          backdropFilter: "saturate(180%) blur(14px)",
           borderBottom: 1,
           borderColor: "divider",
           position: "sticky",
@@ -128,7 +91,7 @@ export function SiteHeader() {
                   fontWeight: 500,
                   fontSize: 15,
                   whiteSpace: "nowrap",
-                  borderRadius: 1,
+                  borderRadius: 999,
                   "&:hover": { bgcolor: theme.colors.surfaceMuted },
                 }}
               >
@@ -140,12 +103,18 @@ export function SiteHeader() {
           <Stack direction="row" spacing={1.25} sx={{ ml: "auto", alignItems: "center" }}>
             <ButtonLink
               href={appLinks.contact}
-              variant="outlined"
+              variant="text"
+              color="primary"
               sx={{ display: { xs: "none", sm: "inline-flex" } }}
             >
               {t("nav.listProperty")}
             </ButtonLink>
-            <ButtonLink href={appLinks.contact} color="secondary">
+            <ButtonLink
+              href={whatsAppHref(t("whatsapp.generalMessage"))}
+              external
+              color="primary"
+              startIcon={<WhatsAppIcon />}
+            >
               {t("nav.enquire")}
             </ButtonLink>
             <IconButton

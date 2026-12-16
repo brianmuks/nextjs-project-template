@@ -22,7 +22,7 @@ export const resources = {
         stories: "Stories",
         contact: "Contact",
         listProperty: "List property",
-        enquire: "Enquire",
+        enquire: "Chat with us",
         openMenu: "Open menu",
         closeMenu: "Close menu",
         home: "Fairworld home",
@@ -123,7 +123,8 @@ export const resources = {
         viewAll: "View all listings",
       },
       categories: {
-        title: "Browse by category",
+        eyebrow: "Browse",
+        title: "What are you looking for?",
         houseTitle: "Houses for sale & rent",
         houseText: "Family homes and executive residences",
         apartmentTitle: "Apartments & flats",
