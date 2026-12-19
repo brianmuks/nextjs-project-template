@@ -46,3 +46,4 @@ export type Inquiry = z.output<typeof inquirySchema>;
 export const newsletterSchema = z.object({
   email: z.email("Enter a valid email address").max(254),
 });
+export type InquiryInterest = (typeof inquiryInterests)[number];

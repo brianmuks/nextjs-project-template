@@ -3,7 +3,6 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Providers } from "./providers";
 import { DEFAULT_LOCALE } from "@constants/locales";
-import { AppShell } from "@layouts/app-shell";
 import { getServerT } from "@lib/i18n/server-t";
 import { createMetadata } from "@lib/seo";
 import { theme } from "@styles/theme";
@@ -50,7 +49,7 @@ export default function RootLayout({
       <body>
         <NextTopLoader color={theme.colors.accent} showSpinner={false} />
         <Providers>
-          <AppShell>{children}</AppShell>
+          {children}
         </Providers>
       </body>
     </html>
