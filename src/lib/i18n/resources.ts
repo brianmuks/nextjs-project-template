@@ -12,6 +12,9 @@ export const resources = {
         storiesTitle: "Stories: guides and news from the Zambian property market",
         storiesDescription:
           "Buying, renting and selling guides from the Fairworld team.",
+        aboutTitle: "About Fairworld: valuation, estate agency and property management",
+        aboutDescription:
+          "Fairworld Properties Limited is a Zambian property valuation and advisory company with 35 years of combined experience.",
       },
       nav: {
         main: "Main",
@@ -20,6 +23,7 @@ export const resources = {
         commercial: "Commercial",
         land: "Land",
         stories: "Stories",
+        about: "About",
         contact: "Contact",
         listProperty: "List a property",
         enquire: "Talk to us",
@@ -46,6 +50,7 @@ export const resources = {
         titleAccent: "yours.",
         factWhatsApp: "Answers on WhatsApp",
         factOffices: "Offices in Lusaka and Kitwe",
+        factExperience: "35 years' combined experience",
         factServices: "Sales, lettings and valuations",
         viewFeatured: "View {{title}}",
         description:
@@ -147,6 +152,30 @@ export const resources = {
         moveTitle: "View and move in",
         moveText: "Book a viewing, agree the terms, and collect your keys.",
       },
+      services: {
+        title: "More than listings.",
+        description:
+          "Fairworld also values property, manages buildings and advises investors, with 35 years of combined experience across Zambia.",
+        all: "All services",
+      },
+      about: {
+        eyebrow: "About Fairworld",
+        title: "Property solutions for today ",
+        titleAccent: "and tomorrow.",
+        statYears: "years' combined experience",
+        statServices: "property services",
+        statSectors: "sectors valued",
+        statOffices: "offices: Lusaka and Kitwe",
+        statementsLabel: "Purpose, vision and mission",
+        purpose: "Purpose",
+        vision: "Vision",
+        mission: "Mission",
+        valuesTitle: "Our values spell DIRECT.",
+        servicesTitle: "What we do",
+        sectors: "We value assets across {{sectors}}.",
+        trackTitle: "Track record",
+        teamTitle: "Leadership",
+      },
       stories: {
         eyebrow: "Stories",
         title: "Stories & guides",
@@ -194,7 +223,8 @@ export const resources = {
         success: "You're subscribed. Watch your inbox for new listings.",
       },
       footer: {
-        tagline: "Property sales, lettings and valuation in Zambia. Offices in Lusaka and Kitwe.",
+        tagline:
+          "Valuation, estate agency and property management in Zambia, with 35 years of combined experience.",
         properties: "Find",
         housesForSale: "Houses",
         toLet: "Apartments",

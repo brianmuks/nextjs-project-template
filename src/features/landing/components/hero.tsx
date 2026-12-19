@@ -19,9 +19,9 @@ import { theme } from "@styles/theme";
 
 // Collage tiles: a listing photo when there is one, else a tinted panel.
 const TILES = [
-  { area: { gridColumn: "1 / 4", gridRow: "1 / 3" }, tint: "#DCD5C7" },
-  { area: { gridColumn: "4 / 6", gridRow: "1 / 2" }, tint: "#CFE0D5" },
-  { area: { gridColumn: "4 / 6", gridRow: "2 / 3" }, tint: "#F0DCCD" },
+  { area: { gridColumn: "1 / 4", gridRow: "1 / 3" }, tint: "#E4E0D9" },
+  { area: { gridColumn: "4 / 6", gridRow: "1 / 2" }, tint: "#E8E9EB" },
+  { area: { gridColumn: "4 / 6", gridRow: "2 / 3" }, tint: theme.colors.accentTint },
 ];
 
 export function Hero({ featured }: { featured?: Listing }) {
@@ -55,13 +55,13 @@ export function Hero({ featured }: { featured?: Listing }) {
             px: 1.75,
             py: 1,
             borderRadius: 999,
-            bgcolor: "#F6E4D8",
-            color: "#7A3412",
+            bgcolor: theme.colors.accentTint,
+            color: theme.colors.accentDark,
             fontSize: 13,
             fontWeight: 600,
           }}
         >
-          <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "secondary.main" }} />
+          <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: theme.colors.brandRed }} />
           {t("hero.eyebrow")}
         </Box>
         <Typography
@@ -86,7 +86,7 @@ export function Hero({ featured }: { featured?: Listing }) {
           {[
             { Icon: WhatsAppIcon, color: theme.colors.whatsapp, text: t("hero.factWhatsApp") },
             { Icon: PlaceOutlinedIcon, color: theme.colors.text, text: t("hero.factOffices") },
-            { Icon: CheckIcon, color: theme.colors.text, text: t("hero.factServices") },
+            { Icon: CheckIcon, color: theme.colors.text, text: t("hero.factExperience") },
           ].map(({ Icon, color, text }) => (
             <Box key={text} component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 1 }}>
               <Icon sx={{ fontSize: 18, color }} aria-hidden />
@@ -139,7 +139,7 @@ export function Hero({ featured }: { featured?: Listing }) {
               borderRadius: "20px",
               p: "14px 14px 14px 16px",
               alignItems: "center",
-              boxShadow: "0 18px 40px rgba(20,32,27,0.16)",
+              boxShadow: "0 18px 40px rgba(23,25,28,0.16)",
             }}
           >
             <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>

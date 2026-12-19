@@ -33,6 +33,7 @@ export function SiteHeader() {
     { label: t("nav.commercial"), href: `${appLinks.properties}?category=commercial` },
     { label: t("nav.land"), href: `${appLinks.properties}?category=land` },
     { label: t("nav.stories"), href: appLinks.stories, match: (path) => path.startsWith(appLinks.stories) },
+    { label: t("nav.about"), href: appLinks.about, match: (path) => path === appLinks.about },
   ];
 
   return (

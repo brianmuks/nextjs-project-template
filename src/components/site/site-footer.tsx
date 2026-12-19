@@ -27,6 +27,8 @@ export function SiteFooter() {
     {
       title: t("footer.company"),
       links: [
+        { label: t("nav.about"), href: appLinks.about },
+        { label: t("services.all"), href: appLinks.services },
         { label: t("nav.stories"), href: appLinks.stories },
         { label: t("nav.contact"), href: appLinks.contact },
       ],
@@ -80,6 +82,14 @@ export function SiteFooter() {
             underline="hover"
           >
             {appConfig.contact.phone}
+          </Link>
+          <Link
+            href={`tel:${appConfig.contact.mobile.replace(/\s/g, "")}`}
+            variant="body2"
+            color="inherit"
+            underline="hover"
+          >
+            {appConfig.contact.mobile}
           </Link>
           <Link
             href={`mailto:${appConfig.contact.email}`}

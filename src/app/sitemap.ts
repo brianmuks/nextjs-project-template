@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absolute(appLinks.home), changeFrequency: "daily", priority: 1 },
     { url: absolute(appLinks.properties), changeFrequency: "daily", priority: 0.9 },
     { url: absolute(appLinks.stories), changeFrequency: "weekly", priority: 0.6 },
+    { url: absolute(appLinks.about), changeFrequency: "monthly", priority: 0.6 },
     ...listings.map((listing) => ({
       url: absolute(appLinks.property(listing.slug)),
       lastModified: listing.publishedAt,

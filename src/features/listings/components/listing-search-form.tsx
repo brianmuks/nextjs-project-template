@@ -115,7 +115,7 @@ export function ListingSearchForm({ variant, initial = {} }: ListingSearchFormPr
           borderColor: "divider",
           borderRadius: theme.borderRadius.md,
           p: 1.25,
-          boxShadow: "0 24px 60px rgba(20,32,27,0.10)",
+          boxShadow: "0 24px 60px rgba(23,25,28,0.10)",
         }),
       }}
     >

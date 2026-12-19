@@ -61,7 +61,7 @@ function LeadCard({ listing }: { listing: Listing }) {
           position: "relative",
           m: 2,
           p: "20px 22px",
-          bgcolor: "rgba(20, 32, 27, 0.88)",
+          bgcolor: "rgba(23, 25, 28, 0.88)",
           backdropFilter: "blur(10px)",
           borderRadius: "20px",
           flexWrap: "wrap",

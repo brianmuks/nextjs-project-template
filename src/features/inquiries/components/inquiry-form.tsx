@@ -100,7 +100,7 @@ export function InquiryForm({ listingSlug, defaultInterest = "buying" }: Inquiry
                 px: 2,
                 py: 1.25,
                 borderRadius: 999,
-                bgcolor: "#F1EDE4",
+                bgcolor: "#EFEDE9",
                 fontSize: 15,
                 fontWeight: 500,
                 cursor: "pointer",

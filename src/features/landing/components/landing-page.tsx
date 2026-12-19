@@ -1,8 +1,6 @@
 "use client";
 
-import NextLink from "next/link";
 import Box from "@mui/material/Box";
-import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -19,9 +17,11 @@ import type { Story } from "@features/stories/types";
 import { useAppTranslation } from "@hooks/use-app-translation";
 import { whatsAppHref } from "@lib/whatsapp-link";
 import { theme } from "@styles/theme";
+import { OutlinePillLink } from "./outline-pill-link";
 import { FeaturedBento } from "./featured-bento";
 import { Hero } from "./hero";
 import { HowItWorks } from "./how-it-works";
+import { ServicesSection } from "@features/company/components/services-section";
 import { QuickLinks } from "./quick-links";
 
 const sectionTitleSx = {
@@ -30,32 +30,6 @@ const sectionTitleSx = {
   lineHeight: 1,
   maxWidth: 720,
 } as const;
-
-export function OutlinePillLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      component={NextLink}
-      href={href}
-      color="text.primary"
-      underline="none"
-      sx={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 1,
-        minHeight: 48,
-        px: 2.5,
-        fontWeight: 600,
-        border: "1.5px solid",
-        borderColor: "text.primary",
-        borderRadius: 999,
-        transition: "background-color 150ms, color 150ms",
-        "&:hover": { bgcolor: "primary.main", color: "common.white" },
-      }}
-    >
-      {children}
-    </Link>
-  );
-}
 
 function SectionHeader({ title, action }: { title: React.ReactNode; action?: React.ReactNode }) {
   return (
@@ -110,7 +84,9 @@ export function InquirySection({ id = "contact" }: { id?: string }) {
             {t("whatsapp.chat")}
           </ButtonLink>
           <Stack spacing={0.75} sx={{ fontSize: 15, color: theme.colors.textOnDark, mt: "auto !important", pt: 2 }}>
-            <span>{appConfig.contact.phone}</span>
+            <span>
+              {appConfig.contact.phone} · {appConfig.contact.mobile}
+            </span>
             <span>{appConfig.contact.email}</span>
             <span>{appConfig.contact.address}</span>
           </Stack>
@@ -181,6 +157,7 @@ export function LandingPage({ featuredListings, stories }: LandingPageProps) {
         <FeaturedBento listings={featuredListings} />
       </Container>
       <HowItWorks />
+      <ServicesSection />
       <Container component="section" sx={{ pt: "clamp(56px, 7vw, 96px)" }}>
         <SectionHeader
           title={t("stories.title")}

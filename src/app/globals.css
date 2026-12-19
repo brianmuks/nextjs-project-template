@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  background: #f4f1ea;
-  color: #14201b;
+  background: #f5f3ef;
+  color: #17191c;
 }
 
 * {
@@ -19,7 +19,7 @@ body {
   min-height: 100%;
   margin: 0;
   font-family: var(--font-body), Inter, system-ui, sans-serif;
-  background: #f4f1ea;
+  background: #f5f3ef;
 }
 
 a {
